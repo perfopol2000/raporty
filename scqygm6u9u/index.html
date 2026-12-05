@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ocena Steakowni w Google</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+/* VOICE panel informacyjny w stylu księżniczki, na życzenie: czytelny, ale bajkowy
+   IDEA pamiętnik księżniczki: różowa okładka z koroną i brokatem, w środku liczby i opinie
+   PICTURE krzywa średniej do progu 4,45, paski tematów, karty załogi jak wizytówki na balu
+   COLOUR pastelowy róż, malina dla liczb, śliwka dla problemów, złoto gwiazdek i korony; noc: głęboka śliwka
+   TYPE Playfair Display 700 + Quicksand
+   LAYOUT różowy pas z koroną i 4 liczbami; Ostatnio | Prognoza; Chwalą | Problemy; Załoga; Rozkład | Dziennik; telefon: jedna kolumna */
+:root{color-scheme:light dark;--bg:light-dark(#fffafc,#1d0d18);--ink:light-dark(#3d1430,#fde8f3);--mut:light-dark(#86557a,#d4a6c4);--line:light-dark(#f5d3e4,#4a2340);--pan:light-dark(#fff0f7,#28111f);--rose:light-dark(#d6337f,#ff7eb6);--berry:light-dark(#a8155f,#ff9fcf);--plum:light-dark(#7a2e66,#c98bb8);--b1:light-dark(#ffe3f0,#4d1a3d);--b2:light-dark(#ffb3d5,#2a0d22);--on:light-dark(#4a1036,#ffe3f1);--gold:#f2b01e;--gi:light-dark(#9a6a00,#ffd36b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Quicksand,system-ui,-apple-system,sans-serif;overflow-x:clip}
+b,strong{font-weight:700}
+h1,h2,.kv,.big,.wn,.cwn,.cwc{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(34px,5vw,52px);margin:0;text-wrap:balance}
+h1 em{color:var(--berry)}
+h2{font-size:28px;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--pan)}
+.sub{color:var(--mut);font-size:15px;margin:0 0 16px}
+.note{color:var(--mut);font-size:13px;margin:12px 0 0}
+.top{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--b1),var(--b2));color:var(--on);padding-bottom:30px}
+.top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgb(255 255 255/.7) 0 1.5px,transparent 2.5px),radial-gradient(circle,rgb(255 255 255/.45) 0 1px,transparent 2px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;opacity:.55;pointer-events:none}
+.top .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.crown{width:68px;height:48px;display:block;margin:0 0 10px;filter:drop-shadow(0 3px 0 rgb(168 21 95/.25))}
+.spk{position:absolute;fill:#fff;pointer-events:none;animation:tw 3.2s ease-in-out infinite}
+.spk:nth-of-type(2n){animation-delay:1.1s}.spk:nth-of-type(3n){animation-delay:2s}
+@keyframes tw{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.25;transform:scale(.6)}}
+.find{font-size:17px;margin:14px 0 0;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:color-mix(in srgb,var(--bg) 55%,transparent);border:2px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:22px;padding:4px 18px}
+.kpi{padding:12px 0 10px;border-bottom:1px solid color-mix(in srgb,var(--on) 18%,transparent)}
+.kpi:nth-child(n+3){border-bottom:0}
+.kpi:nth-child(odd){padding-right:16px;border-right:1px solid color-mix(in srgb,var(--on) 18%,transparent)}
+.kpi:nth-child(even){padding-left:16px}
+.kl{font-size:14px;font-weight:600}
+.kv{font-size:clamp(32px,4.2vw,44px);white-space:nowrap;margin:2px 0;color:var(--berry)}
+.ks{font-size:13px}
+nav.nav{display:flex;gap:2px;padding:6px max(5vw,16px);border-bottom:2px solid var(--line);background:var(--bg);overflow-x:auto}
+nav.nav a{flex:none;color:var(--ink);text-decoration:none;padding:11px 14px;border-radius:999px;font-weight:700;font-size:15px}
+nav.nav a:hover{background:var(--pan);color:var(--berry)}
+@media(min-width:900px){nav.nav{position:sticky;top:0;z-index:5}}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 56px}
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.win,.cw{border:2px solid var(--line);border-radius:18px;padding:12px 14px 14px;background:var(--bg)}
+.wl{font-size:14px;color:var(--mut);font-weight:600}
+.wn{font-size:clamp(28px,3.4vw,36px);white-space:nowrap}
+.wa{font-size:14px;margin:2px 0 8px}
+.wa b{color:var(--berry);white-space:nowrap}
+.mini{display:grid;gap:3px}
+.mr{display:grid;grid-template-columns:1.6em minmax(0,1fr) 2.2em;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.mr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tr{display:block;height:6px;background:color-mix(in srgb,var(--rose) 14%,transparent);border-radius:99px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .6s ease}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 15px Quicksand,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rose);color:#fff;border-color:var(--rose)}
+.chip:hover{border-color:var(--rose)}
+.chip:focus-visible,.btn2:focus-visible,nav.nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.feed{list-style:none;margin:12px 0 0;padding:0}
+.rv{border-top:2px dotted var(--line);padding:12px 0}
+.rh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px}
+.st{color:var(--gold);letter-spacing:1px;white-space:nowrap;font-size:16px}
+.st i{font-style:normal;color:var(--line)}
+.au{font-weight:700}
+.dt,.ph{color:var(--mut)}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--pan);color:var(--mut);white-space:nowrap}
+.tag.no{background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--berry)}
+.tx{margin:4px 0 4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tx em{color:var(--mut)}
+.tg{margin:0;font-size:13px;color:var(--mut)}
+.tg b{color:var(--ink)}
+.btn2{font:700 16px Quicksand,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--rose);background:var(--bg);color:var(--berry);cursor:pointer;margin-top:10px}
+.big{font-size:clamp(36px,5vw,52px);margin:4px 0 4px;color:var(--berry);font-style:italic}
+.fig{position:relative;height:300px;margin:10px 0 8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px Quicksand,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.gl{stroke:var(--line)}
+.ln{fill:none;stroke:var(--rose);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.ar{fill:color-mix(in srgb,var(--rose) 13%,transparent);stroke:none}
+.th{stroke:var(--gi);stroke-width:2;stroke-dasharray:7 5}
+svg .thl{fill:var(--gi);font-weight:700}
+.vl{stroke:var(--gi);stroke-width:1.5;stroke-dasharray:2 4}
+.p0{fill:var(--berry)}
+.p1{fill:var(--gold);stroke:var(--bg);stroke-width:3}
+.ctl{display:grid;gap:4px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--berry)}
+input[type=range]{width:100%;height:44px;accent-color:var(--rose);margin:0}
+input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.per{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.per p{margin:0;color:var(--mut);font-size:15px;max-width:70ch}
+.tp{display:grid;gap:5px;padding:11px 0;border-top:2px dotted var(--line)}
+.tph{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700}
+.tph b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tph small{color:var(--mut);font-weight:600;font-size:14px}
+.tp .tr{height:10px}
+.tp .tr i{background:linear-gradient(90deg,var(--rose),color-mix(in srgb,var(--rose) 70%,var(--gold)))}
+.bad .tr i{background:var(--plum)}
+.qt{margin:0;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.qt span{white-space:nowrap}
+.qd>summary{list-style:none;cursor:pointer;display:grid;gap:3px;border-radius:10px}
+.qd>summary::-webkit-details-marker{display:none}
+.qd>summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.qd .qt{display:block}
+.qd[open] .qt{display:none}
+.mo{font-size:14px;font-weight:700;color:var(--berry);justify-self:start;padding:4px 0;min-height:30px}
+.mo .mx,.qd[open] .mo .mc{display:none}
+.qd[open] .mo .mx{display:inline}
+.qd:not([open]) .mo:hover{text-decoration:underline}
+.ql{list-style:none;margin:2px 0 0;padding:0 8px 0 0;max-height:min(70vh,520px);overflow:auto;overscroll-behavior:contain}
+.ql li{padding:10px 0;border-top:1px dashed var(--line);font-size:14px}
+.ql li:first-child{border-top:0;padding-top:0}
+.ql .rh{font-size:13px;gap:2px 8px}
+.ql .st{font-size:14px}
+.ql .tag{font-size:12px;padding:1px 8px}
+.ql p{margin:4px 0 0;overflow-wrap:anywhere;white-space:pre-line}
+.ql em{color:var(--mut)}
+.lnk{font:700 14px Quicksand,sans-serif;color:var(--berry);background:none;border:0;padding:2px 0;min-height:30px;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.lnk:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.rv.op .tx{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:pre-line}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.cw{display:grid;gap:4px;align-content:start;padding:16px 18px;border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.cwn{font-size:26px;font-style:italic}
+.cwc{font-size:clamp(36px,4vw,46px);color:var(--berry)}
+.cwc small{font:700 15px Quicksand,sans-serif;color:var(--mut);letter-spacing:0}
+.cwm{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:700;color:var(--mut);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums}
+.dist{display:grid;gap:12px}
+.dr{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto auto;gap:4px 14px;align-items:center}
+.dl{font-weight:700;color:var(--gi);white-space:nowrap}
+.bars{display:grid;gap:4px}
+.b1,.b2{display:block;height:12px;border-radius:99px;background:var(--gold);transition:width .6s ease}
+.b2{height:8px;background:var(--rose)}
+.dv{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dv b{color:var(--gi)}
+.dv small{color:var(--mut);font-size:13px}
+.dv span{color:var(--berry);display:block;font-weight:700}
+.eq{font-size:14px;color:var(--mut);white-space:nowrap;text-align:right;min-width:6.5em}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:0 0 14px}
+.leg i{display:inline-block;width:14px;height:10px;border-radius:99px;margin-right:6px;vertical-align:middle}
+.foot{font-size:14px;color:var(--mut);padding-top:24px;padding-bottom:32px;border-top:2px solid var(--line)}
+.warn{color:var(--berry);font-weight:700}
+@media(min-width:861px){.stick{position:sticky;top:64px;align-self:start}}
+@media(max-width:860px){.top .wrap,.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mini{display:none}.wn{font-size:28px}.win{padding:10px}.kpis{padding:2px 12px}.dr{grid-template-columns:2.4em minmax(0,1fr) auto}.eq{grid-column:2/-1;text-align:left}table{font-size:13px}th,td{padding:6px 4px}.spk{display:none}}
+@media(prefers-reduced-motion:reduce){.b1,.b2,.tr i{transition:none}.spk{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="sp" d="M12 0C13 7.5 16.5 11 24 12C16.5 13 13 16.5 12 24C11 16.5 7.5 13 0 12C7.5 11 11 7.5 12 0Z"/></defs></svg>
+<header class="band top">
+ <svg class="spk" viewBox="0 0 24 24" style="width:18px;top:18px;left:46%" aria-hidden="true"><use href="#sp"/></svg>
+ <svg class="spk" viewBox="0 0 24 24" style="width:12px;top:42px;right:4%" aria-hidden="true"><use href="#sp"/></svg>
+ <svg class="spk" viewBox="0 0 24 24" style="width:22px;bottom:16px;left:3%" aria-hidden="true"><use href="#sp"/></svg>
+ <svg class="spk" viewBox="0 0 24 24" style="width:14px;bottom:22px;left:48%" aria-hidden="true"><use href="#sp"/></svg>
+ <svg class="spk" viewBox="0 0 24 24" style="width:10px;top:24px;left:2%" aria-hidden="true"><use href="#sp"/></svg>
+ <div class="wrap">
+  <div>
+   <svg class="crown" viewBox="0 0 68 48" aria-hidden="true"><path d="M5 15l14 13L34 4l15 24 14-13-6 25H11z" fill="#ffd36b" stroke="#b8860b" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 40h46" stroke="#b8860b" stroke-width="2.5"/><rect x="10" y="38" width="48" height="8" rx="3" fill="#ffd36b" stroke="#b8860b" stroke-width="2.5"/><circle cx="5" cy="15" r="4.5" fill="#fff" stroke="#b8860b" stroke-width="2"/><circle cx="34" cy="5" r="4.5" fill="#fff" stroke="#b8860b" stroke-width="2"/><circle cx="63" cy="15" r="4.5" fill="#fff" stroke="#b8860b" stroke-width="2"/><circle cx="34" cy="30" r="4" fill="#ff5ca8"/><circle cx="21" cy="33" r="2.8" fill="#b06ef0"/><circle cx="47" cy="33" r="2.8" fill="#b06ef0"/></svg>
+   <h1>Ocena <em>Steakowni</em> w Google</h1>
+   <p class="find" id="find">Nowe oceny są wyraźnie lepsze od średniej z całej historii.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="nav" aria-label="Sekcje">
+ <a href="#ostatnio">Ostatnio</a><a href="#prognoza">Prognoza</a><a href="#opinie">Co chwalą</a><a href="#problemy">Problemy</a><a href="#zaloga">Załoga</a><a href="#rozklad">Rozkład</a><a href="#dziennik">Dziennik</a>
+</nav>
+<main>
+<section class="band" id="ostatnio">
+ <div class="wrap g2">
+  <div>
+   <h2>Ostatnio wpadło</h2>
+   <p class="sub">Nowe oceny z wizytówki, odświeżane automatycznie raz dziennie. Daty starszych opinii są przybliżone, bo Google podaje je jako „miesiąc temu”.</p>
+   <div class="wins" id="wins"></div>
+   <div class="chips" id="flt" role="group" aria-label="Filtr opinii">
+    <button class="chip" data-f="all" aria-pressed="true">Wszystkie</button>
+    <button class="chip" data-f="un" aria-pressed="false">Bez odpowiedzi</button>
+    <button class="chip" data-f="low" aria-pressed="false">1-3★</button>
+   </div>
+   <ul class="feed" id="feed"></ul>
+   <button class="btn2" id="more" hidden>Pokaż więcej</button>
+  </div>
+  <div id="prognoza" class="stick">
+   <h2>Kiedy wizytówka pokaże 4,5</h2>
+   <p class="big" id="eta">-</p>
+   <p class="sub" id="etaSub"></p>
+   <div class="fig"><svg id="chart" role="img" aria-label="Prognoza dokładnej średniej ocen w kolejnych miesiącach"></svg></div>
+   <div class="ctl">
+    <label for="v">Nowych ocen miesięcznie <output id="vo" for="v"></output></label>
+    <input type="range" id="v" min="10" max="200" step="5" value="45">
+    <label for="m">Średnia nowych ocen <output id="mo" for="m"></output></label>
+    <input type="range" id="m" min="4" max="5" step="0.01" value="4.69">
+    <div class="chips" id="pre" role="group" aria-label="Scenariusze"></div>
+   </div>
+   <p class="note">Scenariusz, nie prognoza Google: zakłada stałe tempo i stałą średnią nowych ocen. Ustawienia startowe pochodzą z ostatnich 90 dni.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="opinie">
+ <div class="wrap">
+  <div class="per">
+   <p>Co piszą goście w treści opinii: tematy i imiona z <b id="perL">ostatnich 90 dni</b>. Jedna opinia może dotyczyć kilku tematów.</p>
+   <div class="chips" id="okres" role="group" aria-label="Okres analizy">
+    <button class="chip" data-p="30" aria-pressed="false">30 dni</button>
+    <button class="chip" data-p="90" aria-pressed="true">90 dni</button>
+   </div>
+  </div>
+  <div class="g2">
+   <div>
+    <h2>Co goście chwalą</h2>
+    <p class="sub" id="plSub"></p>
+    <div id="plList"></div>
+   </div>
+   <div id="problemy">
+    <h2>Co jest problemem</h2>
+    <p class="sub" id="prSub"></p>
+    <div id="prList"></div>
+    <p class="note" id="prNote"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="zaloga">
+ <div class="wrap">
+  <h2>Kogo z załogi chwalą</h2>
+  <p class="sub" id="stSub"></p>
+  <div class="crew" id="crew"></div>
+  <p class="note">Imiona tak, jak zapisali je goście, sprowadzone do jednej formy. „Aga” to zdrobnienie: może chodzić o Agnieszkę albo Agatę. Liczone są tylko pozytywne wzmianki.</p>
+ </div>
+</section>
+
+<section class="band alt" id="rozklad">
+ <div class="wrap g2">
+  <div>
+   <h2 id="distH">Wśród nowych ocen jest mniej jedynek</h2>
+   <div class="leg"><span><i style="background:var(--gold)"></i>cała historia (liczba ocen)</span><span><i style="background:var(--rose)"></i><span id="legR">ostatnie 90 dni</span></span></div>
+   <div class="dist" id="dist"></div>
+   <p class="note">„= piątki”: ile ocen 5★ trzeba, żeby zrównoważyć jedną taką ocenę przy obecnej średniej.</p>
+  </div>
+  <div id="dziennik">
+   <h2>Dziennik pomiarów</h2>
+   <p class="sub">Dokładne liczby ocen z wykresu w Mapach, zapisywane codziennie. Google aktualizuje je z opóźnieniem do 2 tygodni, dlatego porównuj tydzień do tygodnia.</p>
+   <div class="scroll"><table><thead><tr><th>Data</th><th>Ocen</th><th>Średnia</th><th>Nowe</th><th>Ich średnia</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="band foot"><div class="wrap" id="foot">Dane: Mapy Google, wizytówka Steakownia. Pierwszy odczyt: 17.11.2026.</div></footer>
+<script>window.__DANE={"pomiary":[{"d":"2026-11-17","c":[125,80,111,240,1505]},{"d":"2026-11-18","c":[125,80,111,240,1505]},{"d":"2026-11-19","c":[125,80,111,240,1506]},{"d":"2026-11-20","c":[125,80,111,240,1509]},{"d":"2026-11-23","c":[125,80,111,240,1511]},{"d":"2026-11-24","c":[125,80,111,240,1512]},{"d":"2026-11-25","c":[125,80,111,240,1512]},{"d":"2026-11-28","c":[125,81,112,240,1517]},{"d":"2026-11-29","c":[125,81,112,240,1518]},{"d":"2026-11-30","c":[125,81,112,240,1520]},{"d":"2026-12-01","c":[125,81,112,240,1520]},{"d":"2026-12-02","c":[125,81,112,240,1521]},{"d":"2026-12-03","c":[125,81,112,240,1521]},{"d":"2026-12-04","c":[125,81,112,240,1521]},{"d":"2026-12-05","c":[126,81,112,240,1525]}],"opinie":[{"a":"xander reyes","est":"2026-10-25","k":43,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Very nice👍🏽"},{"a":"Marcin Piotrkowski","est":"2026-11-01","k":34,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Jacek Bilski","est":"2026-10-04","k":74,"o":1,"p":0,"pl":["steki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Świetne mięsko i miła obsługa. Pani Agnieszka szczególnie:)","tx":1},{"a":"Radosław Augustyniak","est":"2026-08-05","k":137,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Ej. Rib eye i polędwica\nStarter tatar i krewetki z chorizo.. Pysia. Choć moim zdaniem sos do krewetki ciut za słodki.\nPyra z gzikiem jako dodatek robi robotę.\nAle gwoździem programu wołowina.\nCóż. Krotko: FANTASTYCZNIE!\nDzięki dla Marcina - duża wiedza i pomoc przed zamówieniem.","tx":1},{"est":"2026-09-04","k":95,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Grzegorz Demidziuk","est":"2026-11-16","k":3,"o":0,"p":0,"pl":["obsluga"],"q":1,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Pani Agnieszka sztos kobieta !"},{"a":"Jacek Głodek","est":"2026-08-05","k":153,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Bardzo dobre steki, przyjemnie, no i jest Guinness.\n\nPan Marcin doradził i sprawnie wszystko ogarnął 😎👌","tx":1},{"a":"Kamil Zwierzchowski","est":"2026-08-05","k":0,"o":1,"p":2,"q":0,"s":5,"seen":"2026-11-18","t":"Nie polecam jeśli chcecie zjeść dobrego steka. Tutaj podają tylko świetne. 🫡 Dodatkowo obsługa zamiast przyjmować jedynie zamówienie, aktywnie zajmowała się nami i pilnowała ilości wina w kieliszkach. Eh, warto było.","tx":1},{"a":"Sylwia Wierzbicka","est":"2026-11-15","k":12,"o":0,"p":0,"pl":["steki"],"pr":["jakosc"],"q":1,"s":5,"seen":"2026-11-18","t":"Stek bardzo dobry, idealnie wysmażony, cieplejszy byłby zdecydowanie smaczniejszy ,"},{"a":"Ярема Горбовий","est":"2026-10-04","k":69,"o":1,"p":1,"pl":["obsluga","napoje"],"q":0,"s":5,"seen":"2026-11-18","t":"Service was the best I have experienced in Poland. Everything was just perfect. Even in non-Michelin place you can have great dinner if the pairing of food and wine is appropriate.\nVery much recommended","tx":1},{"a":"Виктория Мялковська","est":"2026-11-14","k":13,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-18"},{"est":"2026-09-04","k":100,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Beata Rajba","est":"2026-11-15","k":10,"o":0,"p":0,"pl":["obsluga"],"q":1,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Wielkie dzieki dla Pani Agnieszki za cudowną obsługę :)"},{"a":"Катя Кисель","est":"2026-09-04","k":92,"o":1,"p":0,"pl":["jedzenie","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Patryk","Agnieszka"],"t":"Jedzenia jest mega po prostu 🥰\nObsługa Pana Patryka i Pani Agnieszki jest najlepsza 🫶🏼","tx":1},{"a":"Tomasz Kopoczynski","est":"2026-08-05","k":148,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Znakomite miejsce. Mięso naprawde super. Serwis miły i taki jak należy","tx":1},{"a":"Julia Tvorogova","est":"2026-11-01","k":33,"o":1,"p":0,"pl":["klimat","steki","przystawki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Very cozy local restaurant with perfect steaks and must try truffle carpaccio. Agniezka was super helpful, friendly, attentive and full of positive energy. A perfect service and a wonderful smile. Highly recommended!"},{"a":"Agata","est":"2026-10-04","k":51,"o":1,"p":0,"pl":["klimat","obsluga","jedzenie"],"q":0,"s":5,"seen":"2026-11-18","t":"Najlepsze miejsce z niesamowitym klimatem :) Kelnerzy to wzór obsługi, są profesjonalni a do tego świetni i mili ❤️ a jedzenie zawsze smaczne i na najwyższym poziomie ;)\nZawsze chętnie wracamy i nie skłamię mówiąc że to najlepszy lokal tego typu w Warszawie :)\nNajpyszniejsze steki i burgery ❤️","tx":1},{"a":"Martyna Tarnecka","est":"2026-09-04","k":119,"o":1,"p":0,"pl":["steki","obsluga"],"pr":["wysmazenie"],"q":0,"s":4,"seen":"2026-11-18","t":"Bardzo polecam! Duży wybór steków do wyboru. Przepyszna polędwica.\nNienaganna obsługa z dużym zainteresowaniem klientem.\nJedyny minus to prośba o wysmażenie steka w stopniu medium, a otrzymaliśmy steka o wysmażeniu rare.","tx":1},{"a":"Natalia Kidzińska","est":"2026-11-15","k":7,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-18"},{"est":"2026-08-05","k":155,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"est":"2026-08-05","k":135,"o":1,"p":0,"q":0,"s":4,"seen":"2026-11-18"},{"est":"2026-10-04","k":58,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"est":"2026-10-04","k":61,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Paweł Florecki","est":"2026-09-04","k":115,"o":1,"p":0,"pl":["jedzenie","steki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","t":"Świetne burgery. Extra steki i bardzo miła obsługa","tx":1},{"a":"Monika","est":"2026-10-04","k":89,"o":1,"p":3,"pl":["obsluga","klimat","jedzenie"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Świetna obsługa i klimat, Pani Agnieszka bardzo dobrze doradza :)\nJedzenie wypróbowane w kilku wersjach\nPrawie wszystko trafione w punkt","tx":1},{"a":"Jean-Michel Roberts","est":"2026-10-04","k":86,"o":1,"p":3,"pl":["steki","desery"],"q":0,"s":5,"seen":"2026-11-18","t":"Piranha steak was absolutely amazing. The chocolate fondant, out of this world. Wow. Best restaurant ever!","tx":1},{"a":"Mariola Świderek","est":"2026-10-04","k":88,"o":1,"p":0,"pl":["obsluga","jedzenie"],"q":0,"s":5,"seen":"2026-11-18","t":"Obsługa i jedzenie wyśmienite","tx":1},{"a":"Ludovic Pogneau","est":"2026-11-08","k":28,"o":1,"p":3,"pl":["steki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Aga"],"t":"Wszystko było idealne. Mięso było pyszne i idealnie ugotowane, a obsługa sprawna (z uwagą obserwowali każdą kroplę wina na stole) i profesjonalna. Dziękujemy przemiłej i uśmiechniętej Adze, która nas powitała i opiekowała się nami przez cały posiłek. Gorąco polecam."},{"a":"Andrzej Michalski","est":"2026-11-26","k":7,"o":0,"p":0,"pl":["obsluga"],"q":1,"s":5,"seen":"2026-11-28","st":["Agnieszka"],"t":"Wszystko jak zawsze dobrze, a pani Agnieszka przemiła i pomocna przy wyborze dań, oczywiście strzał w dziesiątkę .","tx":1},{"est":"2026-09-04","k":121,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Adrian Stieng","est":"2026-11-08","k":31,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"est":"2026-08-05","k":142,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Viktoriia Liahovych","est":"2026-11-27","k":2,"o":0,"p":0,"pr":["wysmazenie"],"q":1,"s":2,"seen":"2026-11-28","t":"Przynieśli nam surowe steki 🤦‍♀️","tx":1},{"a":"Justyna Kostur","est":"2026-09-04","k":120,"o":1,"p":0,"pl":["obsluga","jedzenie","klimat"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Pani Agnieszka super top top! Jedzenie pyszne, ale atmosfera i gościnność umiliła Nam niedzielne popołudnie 💕💕","tx":1},{"est":"2026-10-04","k":68,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Jay Bear","est":"2026-10-04","k":90,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Marcin"],"t":"Fantastic service, Thankbyou Marcin 🤗","tx":1},{"a":"Tymoteusz K","est":"2026-10-25","k":39,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Waldemar Piątkowski","est":"2026-11-01","k":32,"o":1,"p":0,"pl":["jedzenie"],"q":0,"s":5,"seen":"2026-11-18","t":"Polecam z całego serca , palce lizać :)"},{"a":"Piotr Stęp","est":"2026-10-04","k":55,"o":1,"p":3,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","t":"Jesteśmy zadowoleni około godziny 14 w niedzielę były wolne stoliki. Obsługa bardzo miła i kulturalna, czuliśmy się odpowiednio zaopiekowani. Było to nasze pierwsze spotkanie ze Stekami więc o jakości samego mięsa trudno nam się wypowiedzieć ale naszym skromnym zdaniem same steki były smaczne ( Rib eye i Rostbef) odpowiednio przygotowane, można powiedzieć takie jak się spodziewaliśmy. Bardzo nam smakowały Frytki jak i pieczone ziemniaki z gzikiem po zjedzeniu tych pozycji nie dziwimy się czemu tak często są wychwalane w opiniach. Do picia wzięliśmy lemoniadę o smaku Mango która była smaczna nie za słodka, i o smaku cytrynowym która była również dobra lekko kwaśna. Sos pieprzowy i czosnkowy bardzo wyraziste i pasujące do dań.Na deser dostaliśmy Sernik Mars który był obłędny w sam raz jeden na dwie osoby kremowy i słodki. Jesteśmy zadowoleni z wizyty w tej restauracji:)","tx":1},{"est":"2026-09-04","k":114,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"est":"2026-10-04","k":57,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Maria „Maria Maria”","est":"2026-10-04","k":70,"o":1,"p":0,"pl":["jedzenie"],"q":0,"s":5,"seen":"2026-11-18","t":"miło i smacznie, warto ✨","tx":1},{"a":"tatjana marasovic","est":"2026-11-19","k":2,"o":0,"p":0,"pl":["steki"],"q":1,"s":5,"seen":"2026-11-20","t":"Steak was delicious.","tx":1},{"a":"Bic Mitchum","est":"2026-09-04","k":108,"o":1,"p":0,"pr":["wysmazenie","jakosc"],"q":0,"s":2,"seen":"2026-11-18","t":"Przeciętne jedzenie jak na lokal specjalizujący się w stekach. Zamówiłem medium rare, a dostałem well done. Stek był równej grubości 2-3cm więc łatwy do usmażenia. Nie rozumiem jak lokal stekowy może mieć tak duży problem z poprawnym wysmażeniem steka… a szkoda bo mięso dobre. Burger stał na podobnym poziomie. Mięso przesmażone, suche jak wiór. Na deser wzięliśmy beze - tragedia. Wysuszony gotowiec zalany bitą śmietaną. Cena 29zl. Śmiech na sali. Wychodziłem bardzo rozczarowany poziomem podawanego jedzenia. Obsługa na plus. Na pewno nie wrócę","tx":1},{"a":"pascal","est":"2026-11-01","k":37,"o":1,"p":0,"pl":["obsluga"],"pr":["cena"],"q":0,"s":4,"seen":"2026-11-18","t":"Steki były całkiem dobre, ale nic specjalnego. Jak na tę cenę, porcje były dość małe i moim zdaniem oszczędzono na dodatkach. Mogłoby być więcej frytek, zwłaszcza. Ogólnie rzecz biorąc, było w porządku, ale nie dla takich rzeczy, dla których bym tam wrócił. Kelnerki były jednak bardzo miłe i przyjazne."},{"a":"Natalie Semotiuk","est":"2026-09-04","k":117,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Agniezka was lovely!","tx":1},{"a":"Agata Bokszczanin","est":"2026-10-04","k":48,"o":1,"p":0,"pl":["steki","klimat","obsluga"],"q":0,"s":4,"seen":"2026-11-18","st":["Agnieszka"],"t":"Pyszne steki, miła atmosfera, a Pani Agnieszka bardzo pomocna życzliwa osoba, polecany","tx":1},{"a":"Szymon Kaczmarek","est":"2026-11-15","k":9,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-18"},{"a":"Magdalena Rowicka","est":"2026-11-16","k":4,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-18"},{"a":"Maciek Wąsowski","est":"2026-10-04","k":77,"o":1,"p":0,"pl":["cena"],"q":0,"s":4,"seen":"2026-11-18","t":"Dobry stosunek cena vs jakość.","tx":1},{"a":"Olivier Kahn","est":"2026-11-16","k":2,"o":0,"p":1,"pl":["obsluga"],"q":1,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Pani Agnieszka świetnie nas obsłużyła i we wszystkim doradziła, gorąco polecamy to miejsce 🫶"},{"a":"MrTeemuk","est":"2026-10-04","k":65,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Agnieszka was very professional and iind!","tx":1},{"a":"Ol Ti","est":"2026-11-27","k":5,"o":0,"p":0,"pl":["klimat","obsluga","steki","dodatki","desery","cena"],"q":1,"s":5,"seen":"2026-11-28","t":"There are restaurants that make you want to write a review, and then there are those that make you want to write a love letter to the chef. Steakownia definitely belongs to the second category!\n\nWe visited in October 2025. Despite the late hour, the staff managed to find us a table. Lovely service, an intimate atmosphere, a dark interior, soft lighting and candles on the tables. Nothing unnecessary - all the attention is focused on the real star of the evening: the meat.\n\nWe ordered Polędwica (250 g) and Rib eye suchodojrzewający (700 g), served with French fries and garlic butter. Both steaks were outstanding: juicy, aromatic, full of rich flavour and cooked to absolute perfection. One of those rare occasions when you wouldn’t change or add a thing.\n\nA 700 g ribeye is no longer just dinner - it’s a serious relationship with meat. And judging by the taste, a very successful one!\n\nThe Fondant czekoladowy deserves a separate round of applause. A delicate chocolate fondant with a molten centre, served with ice cream and berries, was simply divine. Even if you think there’s no room left for dessert after the steaks, trust me - this one is worth reconsidering the limits of your stomach.\n\nThe total bill came to PLN 587. Not exactly budget-friendly, but in this case, the quality and culinary pleasure were well worth the price.\n\nSteakownia is a place where the word “steak” in its name isn’t just a marketing strategy - it’s a well-deserved badge of honour.\n\nHighly recommended for anyone who appreciates excellent meat. And as for the chocolate fondant - even if you came exclusively for the steak, don’t leave without trying it!","tx":1},{"a":"Rafal","est":"2026-10-04","k":50,"o":1,"p":2,"pl":["steki","cena","jedzenie"],"q":0,"s":5,"seen":"2026-11-18","t":"Świetne miejsce na pyszny posiłek, serwują tutaj bardzo dobre i naprawdę przystępne cenowo steki, co rzadko idzie w parze. Na duży plus zasługuje również zupa gulaszowa, ma świetny, głęboki smak, choć uczciwie muszę przyznać, że jej jakość bywa zmienna... Czasami trafia się absolutnie wyjątkowa, a innym razem po prostu dobra. Mimo tych drobnych wahań w kuchni, całościowo lokal wypada super. Ogólnie bardzo polecam !","tx":1},{"est":"2026-10-04","k":79,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"WAJCHOSKY Staniak","est":"2026-11-27","k":4,"o":0,"p":0,"pl":["jedzenie","obsluga"],"q":1,"s":5,"seen":"2026-11-28","t":"Wspaniałe miejsce z dobrym jedzeniem i profesjonalną obsługą! Polecam 😊","tx":1},{"a":"Håvard Skjelsvik","est":"2026-11-12","k":21,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-18"},{"est":"2026-09-04","k":113,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Andrzej Stan","est":"2026-08-05","k":125,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Mieliśmy dziś okazję być w Waszej Stekowni. Krótko i na temat: polędwica wołowa wyśmienita, bardzo ładny wystrój wnętrza, dyskretna muzyka, która nie przeszkadzała w rozmowie. No, i oczywiście obsługa. Profesjonalna oraz sympatyczna ze strony Pana Marcina. Dziękujemy, serdecznie pozdrawiamy i będziemy polecać :)","tx":1},{"a":"Jeroen L","est":"2026-08-05","k":138,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Straight-forward, friendly and solid quality!","tx":1},{"a":"Michał Jabłonka","est":"2026-10-04","k":82,"o":1,"p":0,"pl":["jedzenie"],"pr":["jakosc","serwis"],"q":0,"s":2,"seen":"2026-11-18","t":"Jedzenie bardzo dobre, choć krewetki najgorsze jakie jadłem, świeże ale średnio doprawione. Brakowało soli i pieprzu czego kelnerka nawet nie zaproponowała. Ogromnym minusem dla mnie obowiązkowa opłata serwisowa 10% do rachunku powyżej 400,- obsługa tłumaczy się tym, że ta opłata jest za większy nakład pracy. Nie płacą tam załodze pensji, że muszą doliczać serwis? Poza tym zrobić rachunek w tym lokalu na 400,- to jest chwila. Dwie przystawki, dwa dania główne, napoje i gotowe. Jakoś nie widzę w tym większego nakładu pracy. Bardzo słabo z waszej strony","tx":1},{"a":"marcelina osiecka","est":"2026-08-05","k":159,"o":1,"p":2,"q":0,"s":5,"seen":"2026-11-18","t":"Bardzo profesjonalna miła obsługa, przepiła Pani Agnieszka ❤️🩷 Steki przepyszne idealne medium rare, dodatki szczególnie ziemniaki z gzikiem i grillowane warzywa top. Serdecznie polecam!","tx":1},{"a":"Norbert Bednarski","est":"2026-09-04","k":99,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Pani Agnieszka pełen peofesjonalizm, uśmiech na twarzy i brak pytań pozostawionych bez odpowiedzi.\nPs.Uważaj na żyłki i kurczaku \"siostro\" 😁","tx":1},{"a":"Gosia","est":"2026-10-04","k":78,"o":1,"p":2,"pl":["steki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","t":"Steakownia na Kruczej dla mnie jest najlepszą stekownią w Warszawie a odwiedziłam kilka. Najlepsze jedzenie i obsługa. Mięso idealnie wysmażone, soczyste, doprawione z wyczuciem. Obsługa na najwyższym poziomie - profesjonalna, miła i naprawdę zna się na rzeczy, Idealnie dobrane wino, co się niezwykle rzadko zdarza w Warszawie nawet w dobrych restauracjach. Klimat super, byłam na randce z mężem 😁 Zdecydowanie 5/5 i na pewno wrócę!","tx":1},{"a":"A&Rtravelbug","est":"2026-08-05","k":151,"o":1,"p":3,"q":0,"s":5,"seen":"2026-11-18","t":"Świetne jedzenie, tak stek jak i zupa gulaszowa jak i tatar ,aż miło się odwiedza takie restauracje.","tx":1},{"a":"Maud Bighelaar","est":"2026-10-25","k":40,"o":1,"p":0,"q":0,"s":4,"seen":"2026-11-18"},{"a":"Marcin Michalowski","est":"2026-09-04","k":104,"o":1,"p":0,"pl":["steki"],"q":0,"s":5,"seen":"2026-11-18","t":"Dla wielbicieli, polecam deska steków...petarda :)","tx":1},{"est":"2026-09-04","k":123,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Olgierd Zieblinski","est":"2026-11-01","k":36,"o":1,"p":0,"pl":["steki","obsluga","klimat"],"q":0,"s":5,"seen":"2026-11-18","t":"Wspaniałe steki, miła obsługa, fajne miejsce na spotkanie biznesowe.\nNa pewno wrócę tam."},{"a":"Adi","est":"2026-11-12","k":22,"o":1,"p":0,"pr":["obsluga","cena"],"q":1,"s":1,"seen":"2026-11-18","t":"Obsługa była okropna. Kelner, którego mieliśmy, był niesamowicie powolny i nieprzyjemny. Nie polecam; muszą być o wiele lepsze, tańsze restauracje tego typu z lepszymi porcjami. Porcje były bardzo małe jak na tak wysoką cenę. Nie, dziękuję!"},{"a":"Ullrich Kasten","est":"2026-10-04","k":54,"o":1,"p":3,"pl":["steki"],"q":0,"s":5,"seen":"2026-11-18","t":"Steakownia is part of a Polish chain with restaurants in 9 different major cities. Its headquarters are in Bieskupiec. The meat is of excellent quality, and it’s always a pleasure to dine at one of their steakhouses. My favorites are the goulash soup and the tenderloin steak. The staff takes good care of the guests and is very friendly. I highly recommend this restaurant to meat lovers. My wife prefers the burgers, which are also excellent. The beef tartare is also highly recommended.","tx":1},{"a":"Екатерина Марецкая","est":"2026-11-14","k":15,"o":0,"p":0,"pl":["jedzenie"],"q":1,"s":5,"seen":"2026-11-18","t":"Przepyszne 👌🏻"},{"a":"Steve Reynolds","est":"2026-11-17","k":1,"o":0,"p":0,"pl":["obsluga","klimat"],"q":1,"s":5,"seen":"2026-11-18","st":["Marcin"],"t":"Marcin was a great waiter !! It was a great meal and atmosphere !!"},{"a":"Olimpia Czyszczoń","est":"2026-11-27","k":3,"o":0,"p":3,"pl":["steki","obsluga"],"q":1,"s":5,"seen":"2026-11-28","st":["Marcin"],"t":"Polecam resto!\nSteki w odpowiednim podaniu.\nObsługa Marcina na najwyższym poziomie!!\nPieski tez ukontentowane :)","tx":1},{"a":"Fix App","est":"2026-09-04","k":94,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Miła Pani Agnieszka","tx":1},{"a":"Alicja Wdowiak","est":"2026-09-04","k":106,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Niesamowite doświadczenie, pierwsza klasa","tx":1},{"a":"Wuja Bielany","est":"2026-11-15","k":6,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-18","t":"Serdecznie polecam"},{"a":"Dominik Gąsłowski","est":"2026-09-04","k":110,"o":1,"p":0,"pl":["steki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Stek mega, przesympatyczna obsługa, szczególnie p.Agnieszka","tx":1},{"est":"2026-09-04","k":105,"o":1,"p":3,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Michał Włodarczyk","est":"2026-11-14","k":14,"o":0,"p":4,"pl":["obsluga","klimat","jedzenie"],"pr":["lokal"],"q":1,"s":4,"seen":"2026-11-18","st":["Marcin"],"t":"Jedzenie w porządku, obsługa Pana Marcina bardzo na plus - fajnie doradzał i starał się zapewnić miłą atmosferę. Na minus niedomykające się drzwi."},{"a":"Pawisz Nos","est":"2026-10-04","k":91,"o":1,"p":0,"pl":["jedzenie"],"pr":["cena","obsluga","czekanie"],"q":0,"s":2,"seen":"2026-11-18","t":"Jedzenie smaczne i podane szybko (jedynie na deser czekaliśmy zaskakująco długo), ale obsługa i przejrzystość cenowa pozostawiają sporo do życzenia.\nW karcie brakuje jasnej informacji, które steki podawane są z kością. Przy cenie 46 zł za 100 g i braku czujności można nieświadomie dostać 800-gramowy kawałek z kością, co drastycznie podnosi koszt dania, kelner powinien o tym uprzedzać od razu. Do tego doszedł nietaktowny komentarz kelnerki przy rezerwacji z Finebite, sugerujący, że skoro jemy za pół ceny, to „powinno nas być stać” na droższe pozycje. Na koniec doliczono 10% serwisu (obowiązującego od 400 zł), mimo że nasz faktyczny rachunek po rabacie wynosił poniżej tej kwoty\n\nEdit po odpowiedzi\nNie zamawiałem T-bone (gdzie dodatkowa kość jest oczywista) tylko Rib eye które w wersji klasycznej jest podawane bez kości.","tx":1},{"a":"Piotr Dolata","est":"2026-11-30","k":1,"o":0,"p":0,"pl":["jedzenie","obsluga"],"q":1,"s":5,"seen":"2026-11-30","t":"Dziękuję za doskonałą organizację spotkania, pyszne jedzenie i świetną obsługę!\nZdecydowanie polecam!","tx":1},{"a":"Marta Mir","est":"2026-11-29","k":2,"o":0,"p":0,"pl":["jedzenie","obsluga","klimat"],"q":1,"s":5,"seen":"2026-11-30","t":"Dobre jedzenie i miła obsługa ciekawy wystrój lokalu","tx":1},{"a":"maty sanogo","est":"2026-08-05","k":129,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Bardzo dobre przeżycie, a jedzenie było pyszne; świetnie się bawiliśmy razem z dziećmi. 👍","tx":1},{"est":"2026-08-05","k":145,"o":1,"p":0,"q":0,"s":4,"seen":"2026-11-18"},{"a":"Olga Surdyk","est":"2026-10-04","k":53,"o":1,"p":0,"pl":["obsluga","jedzenie"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Wspaniała obsługa Pani Agnieszki, dziękujemy za pyszny lunch!","tx":1},{"a":"Marta Jankowska","est":"2026-09-04","k":124,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"pani Agniesza cudna!","tx":1},{"a":"Natalia","est":"2026-09-04","k":118,"o":1,"p":0,"pl":["steki","dodatki","przystawki","cena","napoje"],"q":0,"s":5,"seen":"2026-11-18","t":"Przepyszne steki - polędwica z dodatkami. Wszystko naprawdę bardzo smaczne, bataty idealnie chrupiące! Tatar 10/10. Każdy z dodatków był dobrze zrobiony i pasował do całości. Jedzenie zdecydowanie warte swojej ceny. Whisky Sour i Negroni przygotowane na najwyższym poziomie. Do tego miła obsługa bardzo ludzka, bez żadnego „fancy” zadęcia. Fajnym akcentem jest, że na miejscu obsługa wyciąga mięso i kroi na widoku. Na pewno wrócimy 👌","tx":1},{"a":"Gabriel Nowik","est":"2026-11-28","k":1,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-29"},{"a":"Piotr Banasiak","est":"2026-11-26","k":6,"o":0,"p":0,"pl":["klimat","obsluga","dodatki","steki"],"pr":["jakosc"],"q":1,"s":3,"seen":"2026-11-28","t":"Ogólny odbiór miejsca i wystroju bardzo pozytywnie. Obsługa bardzo miła, profesjonalna i przygotowana merytorycznie :)\nNegroni poprawne ale podane na zbyt dużej ilości lodu i smak się rozmył (wiele małych kostek zamiast jednej dużej).\nMix sałat smaczny, sosy (zielony pieprz, barbecue i chrzanowy) wspaniałe, stek medium rare podany w temperaturze pokojowej/zbyt chłodny według moich preferencji ale za to mięso super jakości i bardzo smaczny.","tx":1},{"a":"Selda YILDIRIM","est":"2026-11-16","k":5,"o":0,"p":1,"q":1,"s":5,"seen":"2026-11-18"},{"a":"Andrea Carolina Maldonado Castellar","est":"2026-10-04","k":63,"o":1,"p":2,"pl":["obsluga","jedzenie"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Agnieszka was a great waitress! And food was amazing. Only 5 five stars for this place.","tx":1},{"a":"Pawel Szostak","est":"2026-08-05","k":131,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Super","tx":1},{"est":"2026-08-05","k":146,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Kenneth Andreasen","est":"2026-10-04","k":59,"o":1,"p":0,"pl":["steki","cena"],"pr":["lokal"],"q":0,"s":4,"seen":"2026-11-18","t":"Naprawdę dobry stek za rozsądne pieniądze.\nMogłoby być trochę bardziej przytulnie. Ale chyba to celowe.\n\nZdecydowanie polecam.","tx":1},{"a":"Marcel Gąsłowski","est":"2026-09-04","k":111,"o":1,"p":0,"pl":["steki","jedzenie","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Świetna Stekownio burgerownia. Pani Agnieszka pełna profesjonalizmu i uśmiechu. Polecam każdemu kto lubi zjeść porządną wołowinę i odwiedza akurat stolicę.","tx":1},{"a":"Nizax","est":"2026-09-04","k":101,"o":1,"p":0,"pl":["steki"],"q":0,"s":5,"seen":"2026-11-18","t":"Mięciutka i soczysta Baveta i polędwica","tx":1},{"est":"2026-08-05","k":130,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Kattka","est":"2026-08-05","k":152,"o":1,"p":2,"q":0,"s":5,"seen":"2026-11-18","t":"Miejsce zdecydowanie na plus. Burger mega sycący i dobrze przygotowany. Steki po prostu rozpływały się w ustach - szczególnie polędwica. Obsługa bardzo miła i pomocna. Pan pomógł nam wybrać dania z których byliśmy zadowoleni, na deser niestety nie było już miejsca 🥹\n#finebite","tx":1},{"a":"Necr0","est":"2026-09-04","k":97,"o":1,"p":2,"pr":["wysmazenie","jakosc"],"q":0,"s":2,"seen":"2026-11-18","t":"Zamówiłem picanha medium rare zdjęcia mówią wssystko.\nPo pierwsze to nie jest picanha.\nA po drugie poziom wysmażone to rare wpadające w blue.\nNie potrafią robić steków kompletnie.\nNie polecam","tx":1},{"est":"2026-08-05","k":143,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Manuel Silva","est":"2026-10-04","k":84,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Agne is the boss!!!!","tx":1},{"est":"2026-08-05","k":133,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Mike Kyriakidis","est":"2026-11-15","k":8,"o":0,"p":0,"pl":["steki","klimat","obsluga"],"q":1,"s":5,"seen":"2026-11-18","st":["Agata"],"t":"Great food and great atmosphere. Definitely a great place to visit for meat lovers. Agata was also great host"},{"a":"Nicholas Ervin","est":"2026-09-04","k":102,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","t":"Great service from!","tx":1},{"a":"Kacper Achinger","est":"2026-10-25","k":38,"o":1,"p":0,"q":0,"s":3,"seen":"2026-11-18"},{"a":"Oksana K","est":"2026-11-08","k":24,"o":1,"p":0,"pl":["steki","przystawki"],"q":0,"s":5,"seen":"2026-11-18","t":"Very delicious ribeye steak and carpaccio🥰"},{"a":"Akos Treszkai","est":"2026-09-04","k":122,"o":1,"p":0,"pl":["jedzenie","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Aga"],"t":"We have a delicious dinner. Aga is very kind and very friendly.","tx":1},{"a":"Sam Borinaga","est":"2026-10-25","k":42,"o":1,"p":0,"pl":["obsluga","cena"],"q":0,"s":5,"seen":"2026-11-18","t":"Worth it! With great service"},{"est":"2026-09-04","k":107,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Anna C","est":"2026-10-04","k":80,"o":1,"p":0,"pl":["steki","dodatki","desery","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Food is absolutely out of the scale! Steak, sides…👌 and chocolate fondant just confirmed that I couldn’t be in a better place. Agnieszka, who served us turned out the evening into truly amazing experience. Definately will be back soon!","tx":1},{"a":"A Lina","est":"2026-10-04","k":81,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"serdecznie polecam i szczególnie dziękuję Pani Agnieszcze za wspaniały serwis ❤️","tx":1},{"a":"Dorota Kaczyńska","est":"2026-11-27","k":1,"o":0,"p":0,"pl":["klimat"],"q":1,"s":5,"seen":"2026-11-28","t":"Cudowny wieczór!","tx":1},{"a":"krzysiek rozbicki","est":"2026-08-05","k":158,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Wszystko było super, jedzenie bardzo dobre, obsługa bardzo miła, napewno wrócę do tego miejsca :)","tx":1},{"est":"2026-08-05","k":136,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Krzysztof Kulawik","est":"2026-09-04","k":98,"o":1,"p":0,"pl":["obsluga","steki"],"q":0,"s":5,"seen":"2026-11-18","st":["Marcin"],"t":"Obsługa świetna. A steki chyba najlepsze jakie jadłem w życiu. Kelner Marcin bardzo sympatyczny","tx":1},{"a":"Pepega___Jacob","est":"2026-11-21","k":2,"o":0,"p":0,"pl":["obsluga","jedzenie","klimat"],"q":1,"s":5,"seen":"2026-11-23","t":"Bardzo dobra restauracja z dobrze dobranym personelem\nZ wybitnie pysznym i nietuzinkowym jedzeniem\nJak i klimatem❤️❤️\nSerdecznie polecam","tx":1},{"a":"Jari Mäkinen","est":"2026-11-15","k":11,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-18","t":"Great restaurant👍"},{"a":"Karolina Knap","est":"2026-11-14","k":18,"o":0,"p":0,"pl":["steki","klimat","obsluga"],"q":1,"s":5,"seen":"2026-11-18","st":["Marcin"],"t":"Super miejsce z pysznymi stekami, pozdrawiamy pana Marcina który nas obsługiwał!"},{"a":"Agata Borowska","est":"2026-10-04","k":71,"o":1,"p":0,"pl":["steki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Marcin"],"t":"The best steak ever! Amazing! Walter Marcin also nice and so smiling, I really recommend this place! 🫶🏼","tx":1},{"a":"Jakub Zieliński","est":"2026-10-04","k":66,"o":1,"p":0,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Thank you Agnieszka for great experience.","tx":1},{"a":"Jakub Pawłowski","est":"2026-11-08","k":30,"o":1,"p":2,"pl":["dodatki"],"pr":["jakosc","obsluga"],"q":0,"s":1,"seen":"2026-11-18","t":"W skrócie: wszystko dobrze, poza tym, co miało być najważniejsze.\n\nDodatki bardzo dobre, obsługa (a właściwie wyłącznie Pani, ponieważ Panowie sprawiali wrażenie nabzdyczonych) pomocna i miła, atmosfera całkiem przyjemna. Niestety, przechodząc do najważniejszego punktu wizyty - steków - czar pryska.\n\nZamówiliśmy deskę, dodatkowo dopłacając za większy kawałek mięsa, ponieważ mniejszych nie było aktualnie na stanie (co samo w sobie jest całkowicie zrozumiałe). Deska prezentowała się dokładnie tak, jak na zdjęciach - wizualnie naprawdę dobrze. Niestety, na tym pozytywne wrażenia się kończą:\n\n- Mięso miało galaretowatą, nieprzyjemną konsystencję.\n- Ogromna ilość tłuszczu.\n- Deklarowane 1300 g dla czterech osób sugerowało, że każdy spokojnie się naje. Nic bardziej mylnego - znaczną część wagi stanowiły kości i tłuszcz.\n\nNo i najważniejsze - rachunek.\n\nW podstawowym zamówieniu:\n\n- Deska - 455 zł (plus dopłata za większy kawałek mięsa).\n- Napoje - Aperol i lemoniada.\n\nWarto również zaznaczyć, że lokal automatycznie dolicza 10% do rachunku przy zamówieniach przekraczających 400 zł.\n\nŁączny rachunek: 770 zł.\n\nZa taką kwotę oczekuje się przede wszystkim jakości produktu, który stanowi główną atrakcję lokalu. Niestety, w tym przypadku najbardziej istotny element całkowicie zawiódł.\n\nDobre dodatki, miła obsługa i przyjemna atmosfera nie rekompensują słabej jakości mięsa i tak wysokiego rachunku.\n\nAbsolutnie nieadekwatny stosunek jakości do ceny. Nie polecam i zdecydowanie nie uważam, że warto odwiedzić to miejsce."},{"a":"Sylvia K","est":"2026-11-13","k":20,"o":0,"p":1,"pl":["obsluga","przystawki","napoje"],"q":1,"s":5,"seen":"2026-11-18","t":"Bardzo miła i profesjonalna obsługa!!!\nWpadłam na lekką przekąskę w środku tygodnia.\nZamówiłam carpaccio, kelner polecił mi do tej potrawy kieliszek czerwonego wina.\nAtmosfera bardzo jest bardzo miła.\nPolecam serdecznie"},{"a":"Piotr Jarosz","est":"2026-10-04","k":49,"o":1,"p":0,"pl":["jedzenie","obsluga"],"q":0,"s":5,"seen":"2026-11-18","t":"Dobre jedzenie,\nBardzo miła obsługa,\nSkromna i udana kolacja z żoną.","tx":1},{"a":"Andrzej Tomasik","est":"2026-08-05","k":156,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Steakownia spełnia moje mięsne wymagania 🙂\nPyszne jedzenie i super obsługa.","tx":1},{"est":"2026-10-04","k":60,"o":1,"p":0,"q":0,"s":3,"seen":"2026-11-18"},{"a":"Mateusz Schellenberger","est":"2026-10-04","k":52,"o":1,"p":0,"pl":["jedzenie","obsluga","napoje"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Widać że ekipa z kuchni wie co robi. Ale szczególnie polecam Panią Agnieszkę. Managerka jakich mało. Doradziła przy wyborze drinka i mięsie!!!!!!!!","tx":1},{"a":"Katarzyna M.","est":"2026-10-18","k":47,"o":1,"p":0,"pl":["jedzenie","klimat","obsluga"],"q":0,"s":5,"seen":"2026-11-18","t":"Pyszne jedzenie wysokiej jakości, super klimat, przemiła obsługa. Polecam z czystym sumieniem👌🏼","tx":1},{"a":"Kasia Wiśnik","est":"2026-10-04","k":85,"o":1,"p":0,"pl":["obsluga","jedzenie","klimat"],"q":0,"s":5,"seen":"2026-11-18","t":"Miła obsługa. Pyszne jedzenie. Lokal przyjazny zwierzątkom. Ładny wystrój. Nie za głośna muzyka. Łatwo go znaleźć.","tx":1},{"est":"2026-08-05","k":132,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"est":"2026-10-04","k":56,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Kasia Radii","est":"2026-09-04","k":96,"o":1,"p":0,"pl":["steki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","t":"Fantastyczne steki, idealnie wysmażone. Obsługa doskonała- pomocna, przyjazna, sprawna. Na pewno wrócimy, do zobaczenia.","tx":1},{"a":"Katrina","est":"2026-11-23","k":1,"o":0,"p":1,"q":1,"s":5,"seen":"2026-11-24"},{"a":"Oliwia Witecka","est":"2026-11-08","k":26,"o":1,"p":0,"pl":["steki","dodatki","napoje","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Doskonałe steki, dodatki, wino i obsługa pani Agnieszki. Polecam!!!"},{"a":"Tortolandia Ewa Jończyk","est":"2026-11-18","k":1,"o":0,"p":0,"pl":["jedzenie"],"q":1,"s":5,"seen":"2026-11-19","t":"Wracam kiedy mam sposobność i Zawsze jest pysznie","tx":1},{"a":"Paul Mavich","est":"2026-08-05","k":128,"o":1,"p":1,"q":0,"s":3,"seen":"2026-11-18","t":"Nie lubię pisać negatywnych ocen więzacznę od pozytywów, lemoniada! Genialna i najbardziej opłacalny napój w tym lokalu, za litr doskonałej esencjonalnej lemoniady zapłacimy 34zł i nie jest to taka woda z cytryną z 15l słoja z kranikiem gdzie wrzucono 5 cytryn I garść nie potłuczonych liści mięty tylko pełno wartościowa kwaśna słodka lemoniada o bogatym smaku. Frytki z batata, spoko naprawdę spoko i były posolone co wiele lokali nie robi. Ziemniaczki z gzikiem, jak u babci Jadzi, smaczne spora porcja nie można się przyczepić dobre to było. Coleslaw I sałatka były też z grubsza dobre, świeże bez jakiś udziwnień więc było fajnie. Prezentacja steaks też miła nie ciekło z niego czyli kucharz dał mięsu odpocząć zamówiliśmy dwa ribeye z wysmażeniem medium rare a mój był taki bardziej medium ale z dobrym mięsem taki steak się obroni. No i niestety ten się tak bronił bronił ale nie było to super. Pani, bardzo miła, wytłumaczyła że tańsze steako rzeźnickie są z twardszego mięsa jak np krzyżowa czy bewette i lepiej brać ribeye bo jest z cześci krowy która nie pracuje mięśniami i mięso jest delikatniejsze. Jestem ciekaw jak twardszy by był ten z krzyżowej jak mój po prostu się żuło moja partnerka miała to samo odczucie że swoim kawałkiem ribeye. Może jestem rozpieszczony mieszkaniem przez 12 lat w NYC i Toronto gdzie nawet w podrzędnym dinerze nawet flank steak był genialny, ale to nie zrobiło roboty. Przykro mi. Wziął bym steak z polędwicy ale nie było, tak samo jak nie było burgerów czy sosu chimmichurri , i dlaczego w żadnym polskim steakhouse nie podaje się sosu A1 do steków? Wziąłem sos pieprzowy dostałem chrzanowy, albo przynajmniej smakował chrzanem i sam w sobie był dobry ale tego ribeye nie zmiękczył. Nie wiem czy pan krojący te steako się pomylił i dostaliśmy jakiś inny kawał krowy ale brak satysfakcji. Do ogólnego rozgoryczenia doszło po przeczytaniu rachunku na 441zł za dwie osoby gdzie doliczono nam 10% opłaty serwisowej, bo przekroczyliśmy sumę 400zł na dwie oso…","tx":1},{"a":"Kamil Matusiak","est":"2026-11-08","k":27,"o":1,"p":1,"pl":["steki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Doskonałe steki\nZwięzła karta\nKapitalna obsługa Pani Agnieszki 💪"},{"a":"Klaudia","est":"2026-08-05","k":127,"o":1,"p":0,"q":0,"s":1,"seen":"2026-11-18","t":"Po pierwsze: zostaliśmy źle potraktowani przez kelnerkę, która na pytanie o zmianę miejsca odpowiedziała suche „NIE”, bez wyjaśnienia, dlaczego nie możemy się przesiąść.\n\nPo drugie: w trakcie zamawiania ta sama kelnerka powiedziała nam w połowie zamówienia, że skończyły się burgery, podczas gdy grupa obok, która doszła trochę później, bez problemu mogła sobie zamówić kilka burgerów.\n\nPo trzecie: Kelnerka zapytała nas czy chcemy wodę, chcieliśmy butelkę - przyniosła cztery z wodą nalana z kranu. A na koniec okazało się że woda była płatna po 22 zł. Raz jeszcze zaznaczę, że była to woda z kranu. Dodatkowo grupa siedząca obok dostała wodę tej samej wielkości, ale w fabrycznie zamkniętych butelkach.\n\nPo czwarte: Czekaliśmy na zamówienie około 55 minut. Bardzo długo. Przy czym napoje zostały doniesione wcześniej, ale zapomniano o jednej osobie i musieliśmy prosić o doniesienie jednego napoju.","tx":1},{"a":"Tomasz Pala","est":"2026-08-05","k":154,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Bardzo miła obsługa (Pan Marcin). Dobre jedzenie. Polecam","tx":1},{"a":"Lena","est":"2026-11-08","k":25,"o":1,"p":0,"pl":["obsluga","steki","przystawki","dodatki"],"q":0,"s":5,"seen":"2026-11-18","t":"Obsługa top. Rostbef i Rib Eye bardzo zadowalające czuć było super jakość. Chociaż tatar skradł moje serce 10/10. Bardzo mi się podoba dbałość lokalu o dodatki do dań- frytki z batatów były jednymi z lepszych jakie jadłam, a chlebek podany do tatara był świeży, chrupki i ciepły:)"},{"est":"2026-09-04","k":109,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Maria Mytnik","est":"2026-08-05","k":126,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Super lokali bardzo miła obsługa.Pan Marcin super gość.Dziekujemy za przemiła atmosfera.Polecamy ten lokal i pana Marcina oraz resztę personelu.","tx":1},{"a":"Andrzej Chodun","est":"2026-08-05","k":139,"o":1,"p":1,"q":0,"s":5,"seen":"2026-11-18","t":"Polecam. Pozdrawiamy Pana Marcina z obsługi ;)","tx":1},{"a":"Liudmila Jagielska","est":"2026-10-25","k":41,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Katarzyna Chorąży","est":"2026-09-04","k":93,"o":1,"p":0,"pl":["jedzenie","obsluga"],"q":0,"s":5,"seen":"2026-11-18","t":"Przepyszne jedzenie i super obsługa. Rezerwowałam z finebite i wszystko poszło sprawnie.","tx":1},{"a":"Natalia Młodzianowska","est":"2026-08-05","k":140,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Bardzo przyjemne doświadczenie. Smaczne jedzenie, miła obsługa pana Marcina i przyjemny klimat lokalu. Na pewno tu wrócimy :)","tx":1},{"a":"Łukasz Kowalski","est":"2026-11-14","k":16,"o":0,"p":0,"q":1,"s":4,"seen":"2026-11-18"},{"a":"Marcin Dworakowski (Marcin D)","est":"2026-10-04","k":72,"o":1,"p":0,"pl":["klimat"],"q":0,"s":5,"seen":"2026-11-18","t":"Super miejsce","tx":1},{"a":"Klaudia Banaszek","est":"2026-08-05","k":147,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Super miejsce, jedzenie przepyszne, pan Marcin bardzo miły i uważny, od razu zauważał że kończy nam się drink, upewniał się czy wszystko dobrze. Polędwica bardzo delikatna, miękka","tx":1},{"a":"Aleksandra Cmiel","est":"2026-10-04","k":67,"o":1,"p":0,"pl":["jedzenie","klimat","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Super jedzenie i przyjemna atmosfera. Pani Agnieszka bardzo mila i pomocna.\nSerdecznie polecam!","tx":1},{"a":"Mateusz S","est":"2026-10-04","k":83,"o":1,"p":0,"pl":["steki","przystawki","obsluga","napoje"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Steki i tatar bardzo dobry. Obsługa super Pani Agnieszka super - dobrała nam idealne wino do steków. Polecam.","tx":1},{"a":"aldadir zuñiga","est":"2026-10-18","k":46,"o":1,"p":0,"pl":["obsluga","jedzenie"],"q":0,"s":5,"seen":"2026-11-18","t":"Doskonała obsługa! Jedzenie było bardzo dobre, obsługa klienta znakomita, a my czuliśmy się bardzo dobrze zaopiekowani.","tx":1},{"a":"Angelika Kostrzewa","est":"2026-09-04","k":103,"o":1,"p":1,"pl":["steki","obsluga","napoje","desery"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Byliśmy z mężem po raz pierwszy i na pewno przy następnych odwiedzinach jak najbardziej skorzystamy.Deska steków, wyśmienita,Pani Agnieszka przemiła osóbka i generalnie długo nie trzeba było czekać na zamówienie.Aperolek pierwsza klasa ❤️\nDziękujemy za serniczek♥️","tx":1},{"est":"2026-10-04","k":73,"o":1,"p":0,"q":0,"s":4,"seen":"2026-11-18"},{"est":"2026-08-05","k":149,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Vaska Vishnivetskiy","est":"2026-10-04","k":76,"o":1,"p":0,"pl":["jedzenie","obsluga","steki"],"q":0,"s":5,"seen":"2026-11-18","t":"Niesamowite miejsce, bardzo smaczne jedzenie , przemiła obsługa z ogromną wiedzą na temat mięsa i steków , pomogli w wyborze steku dla każdego , rewelacja, zdecydowanie polecam te miejsce","tx":1},{"a":"Kamil Kubicz","est":"2026-11-01","k":35,"o":1,"p":0,"pl":["steki"],"pr":["serwis"],"q":0,"s":3,"seen":"2026-11-18","t":"Steki całkiem smaczne, ale kelner nie powinien doliczać serwisu przy 2 osobowym stoliku, jeżeli jest zapisane w karcie, że serwis liczony jest od 4 osób. Tabaki nie było, więc widać, że chciał sobie przyciąć napiwek :)"},{"a":"Jan Kaczanowski","est":"2026-10-25","k":44,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Aneta Zarzycka","est":"2026-11-14","k":19,"o":0,"p":0,"pl":["klimat","obsluga","jedzenie"],"q":1,"s":5,"seen":"2026-11-18","st":["Marcin"],"t":"Bardzo miłe miejsce, super obsługa bardzo. Marcina\n\nJedzenie bardzo smaczne\n\nSuper wieczór"},{"a":"Ciserano Basket","est":"2026-08-05","k":157,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Świetne miejsca i duży wybór mięs","tx":1},{"a":"Karolina Gąsłowska","est":"2026-09-04","k":112,"o":1,"p":1,"pl":["obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Przesympatyczna obsługa, szczególnie pani Agnieszka","tx":1},{"a":"Adam M","est":"2026-08-05","k":141,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Rewelacyjne jedzenie i obsługa.\nIdealny Rosbeef - medium - aż ślinka cienkie - soczysty, idealny!\nDo tego Guiness z beczki - idealnie nalany.\nWisienką na torcie byłyby zmrożone kufle/pokale.\n\nObsługa - profesjonalna - obecna, acz nie nachalna.","tx":1},{"est":"2026-08-05","k":134,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Sławomir Marcinkowski","est":"2026-10-25","k":45,"o":1,"p":0,"pl":["jedzenie"],"q":0,"s":5,"seen":"2026-11-18","t":"Pycha petarda guma turbo!"},{"a":"Lía Margarita Durán Mogollón","est":"2026-09-04","k":116,"o":1,"p":0,"pl":["steki","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Delicicious steak and friendky staff! Agnieszka is very nice :)","tx":1},{"est":"2026-10-04","k":75,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Piotr Lembryk","est":"2026-10-04","k":87,"o":1,"p":0,"pr":["wysmazenie"],"q":0,"s":3,"seen":"2026-11-18","t":"Steakownia, w której zamawiasz wysmażenie medium rare a dostajesz prawie well done. Mięso miało potencjał, niestety został zaprzepaszczony przez kucharza. A poza tym to w sumie nic specjalnego. Burger i tatar poprawny.","tx":1},{"a":"Jakub Sadurski","est":"2026-10-04","k":64,"o":1,"p":1,"pl":["steki","napoje","obsluga"],"q":0,"s":5,"seen":"2026-11-18","st":["Agnieszka"],"t":"Bardzo dobre steki i świetny dobór wina 👌🏻 fajnie było spróbować niestandardowych kawałków jak krzyżowa czy picania 🥩 polecamy i pozdrawiamy panią Agnieszkę 👍🏻","tx":1},{"a":"Jakov Marasovic","est":"2026-11-19","k":1,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-20"},{"a":"Crazy Chef","est":"2026-11-22","k":1,"o":0,"p":0,"pl":["jedzenie","obsluga"],"q":1,"s":5,"seen":"2026-11-23","t":"Bardzo dobre burgery Drwal petarda , obsługa na wysoki poziomie miło spędziliśmy wieczór , bardzo polecamy 👍 napewno wrócimy 🙂","tx":1},{"a":"Margus Ilmjärv","est":"2026-11-08","k":23,"o":0,"p":0,"q":0,"s":4,"seen":"2026-11-18"},{"a":"Павел Ага","est":"2026-08-05","k":144,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Bardzo smaczne burgery!!!","tx":1},{"a":"Aleksandra Gref","est":"2026-11-14","k":17,"o":0,"p":0,"q":1,"s":5,"seen":"2026-11-18"},{"a":"Karol - Karpiq","est":"2026-11-19","k":3,"o":0,"p":0,"pl":["steki","jedzenie","klimat"],"q":1,"s":5,"seen":"2026-11-20","t":"Bardzo ciekawa propozycja dla wszystkich miłośników dobrego jedzenia, a szczególnie dań mięsnych i steków. Restauracja ma charakter, który zdecydowanie zachęca do odwiedzenia i spędzenia czasu przy porządnym posiłku. To świetny pomysł zarówno na spotkanie ze znajomymi, jak i wspólne wyjście we dwoje. Miejsce zdecydowanie warte uwagi na gastronomicznej mapie miasta!","tx":1},{"a":"Marcin A","est":"2026-08-05","k":150,"o":1,"p":0,"q":0,"s":4,"seen":"2026-11-18","t":"Przystępna cena jak na steaki w Warszawie, dobre burgery.\nSteaki mała karmelizacja, przy grubszych nie radzą sobie z wysmazeniem; 250g i wiecej steak będzie minimum jeden stopien wysmazenia niżej. Dla mnie bez większego problemu, ale u córki zejście z medium rare na rare było dużą wadą.\n\nKelner nie do końca chyba znał menu, potrzebował dłuższej chwili żeby dać odpowiedź na proste pytanie odnośnie dania, lub uściślić szczegóły odnośnie dania. Poza tym nie powiedziano mi dowidzenia, bo kelnerzy byli zajęci dość głośną rozmową między sobą o grach.\nSpodziewałem się więcej po resturacji średnio dobrze ponad 100zl za osobę.","tx":1},{"a":"Wiktor S.","est":"2026-11-08","k":29,"o":1,"p":1,"q":0,"s":5,"seen":"2026-11-18"},{"a":"Robin „Wanton” Van Genechten","est":"2026-10-04","k":62,"o":1,"p":0,"q":0,"s":5,"seen":"2026-11-18","t":"Wow. Po prostu wow 😮‍💨","tx":1},{"id":"r1dx3m3gtlko","a":"Paez Clément","s":5,"t":"Bardzo dobrze. Marcin najlepszy!!!","rel":"10 godzin temu","est":"2026-12-01","q":1,"o":0,"p":0,"seen":"2026-12-02","k":0,"tx":1,"pl":["obsluga"],"st":["Marcin"]},{"id":"r22a4xwu2xub","a":"Helena Sonevang","s":5,"est":"2026-12-04","q":1,"o":0,"p":0,"seen":"2026-12-05","k":1},{"id":"r21vkma11ala","a":"Barbara Silka","s":5,"t":"Przemiła obsługa i atmosfera. Jedzenie równie wyśmienite","est":"2026-12-04","q":1,"o":0,"p":0,"seen":"2026-12-05","k":2,"tx":1,"pl":["obsluga","klimat","jedzenie"]},{"id":"r3p01v6euht","a":"Kyyas Kyyas","s":1,"t":"Kawiarnia jest dobra, ale kelnerzy tu nie pracują. Jest kelner o imieniu Mateus, który nie wykonuje swojej pracy i jest bardzo niegrzeczny dla klientów.","est":"2026-12-04","q":1,"o":0,"p":0,"seen":"2026-12-05","k":3,"tx":1,"pl":["klimat"],"pr":["obsluga"]},{"id":"r2jkj6a3ef6","a":"Lydia Pitman","s":5,"t":"Great meal great food and excellent service from Aga 🤩","est":"2026-12-04","q":1,"o":0,"p":0,"seen":"2026-12-05","k":4,"tx":1,"pl":["jedzenie","obsluga"],"st":["Aga"]},{"id":"r1ezeikargvr","a":"Любовь Сороко","s":5,"t":"Zjedliśmy kolację ze znajomymi, bardzo mi smakował stek i najdelikatniejszy koktajl w stylu gwiazdy porno.","est":"2026-12-04","q":1,"o":0,"p":0,"seen":"2026-12-05","k":5,"tx":1,"pl":["steki","napoje"]}],"run":"2026-12-05T06:06:59Z"};</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const pl=(x,d)=>Number(x).toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const tot=c=>c.reduce((x,y,i)=>x+y*(i+1),0);
+const avgOf=c=>sum(c)?tot(c)/sum(c):NaN;
+const BASE={d:'2026-11-17',c:[125,80,111,240,1505]};
+const AN={c:[3,4,5,13,125],l:'150 najnowszych (18.11.2026)'};
+const MS=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+const MF=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+const PL={steki:'Steki i mięso',obsluga:'Obsługa i doradztwo',jedzenie:'Jedzenie ogólnie, burgery',klimat:'Klimat i miejsce',przystawki:'Tatar i carpaccio',dodatki:'Dodatki (frytki z batatów, pieczywo)',napoje:'Wino i drinki',cena:'Warte swojej ceny',desery:'Desery'};
+const PR={wysmazenie:'Wysmażenie niezgodne z zamówieniem',jakosc:'Jakość lub smak dań',serwis:'Opłata serwisowa i rachunek',cena:'Cena i wielkość porcji',obsluga:'Zachowanie lub tempo obsługi',czekanie:'Czas oczekiwania',lokal:'Lokal i wyposażenie'};
+const PLs={steki:'steki',obsluga:'obsługa',jedzenie:'jedzenie',klimat:'klimat',przystawki:'tatar, carpaccio',dodatki:'dodatki',napoje:'wino, drinki',cena:'cena',desery:'desery'};
+const PRs={wysmazenie:'wysmażenie',jakosc:'jakość dań',serwis:'serwis, rachunek',cena:'cena, porcje',obsluga:'obsługa',czekanie:'czekanie',lokal:'lokal'};
+const ymd=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const dd=s=>Math.round((Date.parse(today())-Date.parse(s))/864e5);
+const fmtD=s=>{const p=String(s).split('-');return p.length===3?(+p[2])+'.'+p[1]+'.'+p[0]:String(s)};
+const pf=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
+const ocen=n=>pf(n,'ocena','oceny','ocen');
+const opinii=n=>pf(n,'opinia','opinie','opinii');
+const stars=s=>'<span class="st" role="img" aria-label="'+s+' na 5">'+'★'.repeat(s)+'<i>'+'★'.repeat(5-s)+'</i></span>';
+const cut=(s,n)=>{s=String(s).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s};
+let snaps=[BASE],revs=[],meta=null,filt='all',lim=6,touched=false,per=90,note='';
+const latest=()=>snaps[snaps.length-1];
+const win=n=>{const c=[0,0,0,0,0];let k=0;revs.forEach(x=>{if(dd(x.est)<=n){c[x.s-1]++;k++}});return{n:k,c,a:avgOf(c)}};
+const need5=c=>Math.max(0,Math.ceil((4.45*sum(c)-tot(c))/0.55-1e-9));
+const when=x=>{const d=dd(x.est);if(d<=13)return (x.q?'':'ok. ')+(d<=0?'dziś':d===1?'wczoraj':d+' dni temu');return (x.q?'':'ok. ')+fmtD(x.est)};
+const quote=x=>x?'<p class="qt">„'+esc(cut(x.t,130))+'” <span>'+when(x)+'</span></p>':'';
+const opn=new Set();
+const item=x=>'<li><div class="rh">'+stars(x.s)+'<span class="au">'+esc(x.a||'Gość')+'</span><span class="dt">'+when(x)+'</span>'+(x.o?'':'<span class="tag no">Bez odpowiedzi</span>')+'</div><p>'+(x.t?esc(x.t.trim()):'<em>Treść tylko w Mapach Google</em>')+'</p></li>';
+const qbox=(id,o)=>{
+ const r=o.r||[],q=o.q,k=r.length;
+ if(!q)return '';
+ if(k<=1&&String(q.t).replace(/\s+/g,' ').trim().length<=130)return quote(q);
+ return '<details class="qd" data-id="'+esc(id)+'"'+(opn.has(id)?' open':'')+'><summary><span class="qt">„'+esc(cut(q.t,130))+'” <span>'+when(q)+'</span></span><span class="mo"><span class="mc">'+(k>1?'Pokaż wszystkie ('+k+')':'Pokaż całość')+'</span><span class="mx">Zwiń</span></span></summary><ul class="ql">'+r.map(item).join('')+'</ul></details>';
+};
+
+function top(){
+ const L=latest(),N=sum(L.c),A=avgOf(L.c),w30=win(30),w90=win(90),un=revs.filter(x=>!x.o).length,P=snaps.length>1?snaps[snaps.length-2]:null;
+ const dn=P?N-sum(P.c):0;
+ const k=[
+  ['Dokładna średnia',pl(A,3),'Google pokazuje '+pl(Math.round(A*10)/10,1)],
+  ['Ocen łącznie',String(N),P?((dn>=0?'+':'')+dn+' od '+fmtD(P.d)):'stan z '+fmtD(L.d)],
+  ['Średnia z 30 dni',w30.n?pl(w30.a,2):'-',w30.n?w30.n+' '+ocen(w30.n)+' w 30 dni':'czeka na dane'],
+  ['Bez odpowiedzi',revs.length?String(un):'-',revs.length?(un?pf(un,'opinia czeka','opinie czekają','opinii czeka')+' na odpowiedź':'wszystko obsłużone'):'czeka na dane']
+ ];
+ $('#kpis').innerHTML=k.map(x=>'<div class="kpi"><div class="kl">'+x[0]+'</div><div class="kv">'+x[1]+'</div><div class="ks">'+x[2]+'</div></div>').join('');
+ const n5=need5(L.c),R=w90.n>=20?{a:w90.a,l:'ostatnie 90 dni'}:{a:avgOf(AN.c),l:'150 najnowszych ocen'};
+ $('#find').innerHTML=A>=4.45?'Wizytówka pokazuje 4,5. Ważne, żeby średnia nowych ocen nie spadła poniżej 4,45.':
+  (R.a>A?'Nowe oceny podnoszą średnią: ':'Nowe oceny nie podnoszą średniej: ')+R.l+' to '+pl(R.a,2)+' wobec '+pl(A,2)+' z całej historii. Do progu 4,45, od którego Google pokaże 4,5, brakuje <span style="white-space:nowrap">'+n5+' '+(n5===1?'oceny':'ocen')+' 5★</span>.';
+}
+
+function wins(){
+ if(!revs.length){$('#wins').innerHTML='<p class="sub">Liczby z ostatnich dni pojawią się po pierwszym odświeżeniu danych.</p>';return}
+ $('#wins').innerHTML=[[7,'Ostatnie 7 dni'],[30,'Ostatnie 30 dni'],[90,'Ostatnie 90 dni']].map(([n,l])=>{const w=win(n),mx=Math.max(1,...w.c);
+  return '<div class="win"><div class="wl">'+l+'</div><div class="wn">'+w.n+'</div><div class="wa">'+ocen(w.n)+(w.n?', średnia <b>'+pl(w.a,2)+'</b>':'')+'</div><div class="mini">'+[5,4,3,2,1].map(s=>'<div class="mr"><span>'+s+'★</span><span class="tr"><i style="width:'+(w.c[s-1]/mx*100)+'%"></i></span><span>'+w.c[s-1]+'</span></div>').join('')+'</div></div>'}).join('');
+}
+
+function tags(x){
+ const a=(x.pl||[]).map(k=>PLs[k]||k),b=(x.pr||[]).map(k=>PRs[k]||k),c=x.st||[];
+ if(!a.length&&!b.length&&!c.length)return '';
+ return '<p class="tg">'+(a.length?'<b>Chwali:</b> '+esc(a.join(', '))+' ':'')+(c.length?'<b>Załoga:</b> '+esc(c.join(', '))+' ':'')+(b.length?'<b>Uwagi:</b> '+esc(b.join(', ')):'')+'</p>';
+}
+function feed(){
+ const L=revs.filter(x=>filt==='all'||(filt==='un'&&!x.o)||(filt==='low'&&x.s<=3));
+ $('#feed').innerHTML=L.length?L.slice(0,lim).map(x=>'<li class="rv"><div class="rh">'+stars(x.s)+'<span class="au">'+esc(x.a||'Gość')+'</span><span class="dt">'+when(x)+'</span>'+(x.p?'<span class="ph">'+x.p+' zdj.</span>':'')+'<span class="tag'+(x.o?'':' no')+'">'+(x.o?'Odpowiedziano':'Bez odpowiedzi')+'</span></div><p class="tx">'+(x.t?esc(x.t):(x.tx?'<em>Treść w Mapach Google</em>':'<em>Sama ocena, bez komentarza</em>'))+'</p>'+(x.t.length>200?'<button class="lnk" type="button" aria-expanded="false">Rozwiń</button>':'')+tags(x)+'</li>').join(''):'<li class="rv sub">'+(revs.length?'Brak opinii w tym filtrze.':'Lista opinii pojawi się po pierwszym odświeżeniu danych.')+'</li>';
+ $('#more').hidden=L.length<=lim;
+ $('#more').textContent='Pokaż więcej ('+(L.length-lim)+')';
+}
+
+function defaults(){const w=win(90);return w.n>=20?[Math.min(200,Math.max(10,Math.round(w.n/3/5)*5)),Math.min(5,Math.round(w.a*100)/100)]:[45,4.69]}
+function presets(){
+ const [v0,m0]=defaults();
+ if(!touched){$('#v').value=v0;$('#m').value=m0}
+ const m1=Math.min(5,Math.round((m0+0.1)*100)/100),v1=Math.min(200,v0*2);
+ const P=[['Obecne tempo',v0,m0],['2× więcej ocen',v1,m0],['Mniej słabych ocen',v0,m1],['Jedno i drugie',v1,m1]];
+ const v=+$('#v').value,m=+$('#m').value;
+ $('#pre').innerHTML=P.map(p=>'<button class="chip" data-v="'+p[1]+'" data-m="'+p[2]+'" aria-pressed="'+(v===p[1]&&Math.abs(m-p[2])<0.001)+'">'+p[0]+'</button>').join('');
+}
+
+function draw(){
+ const L=latest(),N=sum(L.c),S=tot(L.c),A=S/N,v=+$('#v').value,m=+$('#m').value;
+ $('#vo').textContent=v;$('#mo').textContent=pl(m,2);
+ const k=A>=4.45?0:(m>4.45?(4.45*N-S)/(v*(m-4.45)):Infinity);
+ const d0=new Date(L.d+'T12:00:00'),at=t=>new Date(d0.getTime()+t*30.44*864e5);
+ if(A>=4.45){$('#eta').textContent='już jest';$('#etaSub').textContent='Średnia '+pl(A,3)+' daje na wizytówce 4,5.'}
+ else if(!isFinite(k)){$('#eta').textContent='nie przy tej średniej';$('#etaSub').textContent='Średnia nowych ocen musi przekraczać 4,45, żeby całość doszła do progu.'}
+ else{const e=at(k);$('#eta').textContent=MF[e.getMonth()]+' '+e.getFullYear();$('#etaSub').textContent='Za ok. '+pl(k,1)+' mies., po ok. '+Math.ceil(k*v)+' nowych ocenach. Liczone od pomiaru z '+fmtD(L.d)+', dokładna średnia teraz '+pl(A,3)+'.'}
+ const s=$('#chart'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const span=isFinite(k)&&k>0?Math.min(36,Math.max(12,Math.ceil(k*1.35)+1)):18;
+ const f=t=>(S+m*v*t)/(N+v*t);
+ let lo=Math.min(A,f(span),4.45),hi=Math.max(A,f(span),4.45);
+ const st=hi-lo>0.16?0.05:0.02;lo=Math.floor((lo-0.005)/st)*st;hi=Math.ceil((hi+0.012)/st)*st;
+ const ml=6,mr=W<520?46:58,mt=14,mb=30,X=t=>ml+(W-ml-mr)*t/span,Y=y=>mt+(H-mt-mb)*(hi-y)/(hi-lo);
+ let g='';
+ for(let y=lo;y<=hi+1e-9;y+=st)g+='<line class="gl" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(y)+'" y2="'+Y(y)+'"/><text x="'+(W-mr+8)+'" y="'+(Y(y)+4)+'">'+pl(y,2)+'</text>';
+ const ms=W<520?6:3;
+ for(let t=0;t<=span;t+=ms){const e=at(t);g+='<text x="'+X(t)+'" y="'+(H-8)+'" text-anchor="'+(t===0?'start':(t+ms>span?'end':'middle'))+'">'+(t===0?'teraz':MS[e.getMonth()]+' '+String(e.getFullYear()).slice(2))+'</text>'}
+ const pts=[];for(let i=0;i<=120;i++){const t=span*i/120;pts.push(X(t).toFixed(1)+' '+Y(f(t)).toFixed(1))}
+ const ln='M'+pts.join(' L');
+ g+='<path class="ar" d="'+ln+' L'+X(span)+' '+Y(lo)+' L'+X(0)+' '+Y(lo)+' Z"/>';
+ g+='<line class="th" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(4.45)+'" y2="'+Y(4.45)+'"/>';
+ g+='<text class="thl" x="'+(ml+4)+'" y="'+(Y(4.45)-9)+'">4,45: Google pokaże 4,5</text>';
+ g+='<path class="ln" d="'+ln+'"/><circle class="p0" cx="'+X(0)+'" cy="'+Y(A)+'" r="5"/>';
+ if(isFinite(k)&&k>0&&k<=span)g+='<line class="vl" x1="'+X(k)+'" x2="'+X(k)+'" y1="'+Y(4.45)+'" y2="'+(H-mb)+'"/><circle class="p1" cx="'+X(k)+'" cy="'+Y(4.45)+'" r="7"/>';
+ s.innerHTML=g;
+}
+
+function agg(key){
+ const m={};let base=0;
+ revs.forEach(x=>{if(dd(x.est)>per)return;if(x.t||x.tx)base++;
+  (x[key]||[]).forEach(k=>{const o=m[k]||(m[k]={n:0,s:0,last:x,q:null,r:[]});o.n++;o.s+=x.s;if(!o.q&&x.t)o.q=x;if(x.t||x.tx)o.r.push(x)})});
+ return{L:Object.entries(m).sort((a,b)=>b[1].n-a[1].n),base};
+}
+function topics(){
+ $('#perL').textContent='ostatnich '+per+' dni';
+ const P=agg('pl'),Q=agg('pr'),b=P.base;
+ if(!revs.length){$('#plSub').textContent='Dane pojawią się po pierwszym odświeżeniu.';$('#prSub').textContent='';$('#plList').innerHTML=$('#prList').innerHTML='';$('#prNote').textContent='';return}
+ const mx=P.L.length?P.L[0][1].n:1;
+ $('#plSub').textContent=b+' '+opinii(b)+' z treścią w tym okresie.'+(P.L.length?' Najczęściej: '+(PLs[P.L[0][0]]||P.L[0][0])+', w '+pl(P.L[0][1].n/b*100,0)+'% z nich.':'');
+ $('#plList').innerHTML=P.L.map(([k,o])=>'<div class="tp"><div class="tph"><span>'+esc(PL[k]||k)+'</span><b>'+o.n+' <small>'+pl(o.n/b*100,0)+'%</small></b></div><span class="tr"><i style="width:'+(o.n/mx*100)+'%"></i></span>'+qbox('pl:'+k,o)+'</div>').join('')||'<p class="sub">Brak pochwał w tym okresie.</p>';
+ const w=revs.filter(x=>dd(x.est)<=per),withPr=w.filter(x=>(x.pr||[]).length).length,low=w.filter(x=>x.s<=3),lowNo=low.filter(x=>!x.t&&!x.tx).length,mq=Q.L.length?Q.L[0][1].n:1;
+ $('#prSub').textContent=withPr+' '+opinii(withPr)+' z uwagami na '+b+' z treścią ('+pl(b?withPr/b*100:0,0)+'%). Uwagi pojawiają się też w ocenach 4★ i 5★.';
+ $('#prList').innerHTML=Q.L.map(([k,o])=>'<div class="tp bad"><div class="tph"><span>'+esc(PR[k]||k)+'</span><b>'+o.n+' <small>śr. '+pl(o.s/o.n,1)+'★</small></b></div><span class="tr"><i style="width:'+(o.n/mq*100)+'%"></i></span>'+qbox('pr:'+k,o)+'</div>').join('')||'<p class="sub">Brak uwag w tym okresie.</p>';
+ $('#prNote').textContent='Oceny 1-3★ w tym okresie: '+low.length+', w tym bez komentarza: '+lowNo+'. „śr.” to średnia ocena opinii z danym tematem.';
+}
+function crew(){
+ const S=agg('st'),b=S.base;
+ if(!S.L.length){$('#stSub').textContent=revs.length?'Brak wzmianek o załodze w tym okresie.':'Dane pojawią się po pierwszym odświeżeniu.';$('#crew').innerHTML='';return}
+ const t=S.L[0];
+ $('#stSub').textContent=t[0]+' pojawia się w '+t[1].n+' '+pf(t[1].n,'opinii','opiniach','opiniach')+' z ostatnich '+per+' dni, czyli w '+pl(b?t[1].n/b*100:0,0)+'% opinii z treścią.';
+ $('#crew').innerHTML=S.L.map(([k,o])=>'<div class="cw"><div class="cwn">'+esc(k)+'</div><div class="cwc">'+o.n+' <small>'+pf(o.n,'pochwała','pochwały','pochwał')+'</small></div><div class="cwm">Ostatnio: '+when(o.last)+'. Średnia ocena tych opinii: '+pl(o.s/o.n,2)+'★</div>'+qbox('st:'+k,o)+'</div>').join('');
+}
+
+function dist(){
+ const L=latest(),N=sum(L.c),A=avgOf(L.c),w=win(90),R=w.n>=20?{c:w.c,l:'ostatnie 90 dni ('+w.n+' '+ocen(w.n)+')'}:AN,RN=sum(R.c);
+ $('#legR').textContent=R.l;
+ $('#distH').textContent=R.c[0]/RN<L.c[0]/N?'Wśród nowych ocen jest mniej jedynek':'Jedynek wśród nowych ocen nie ubywa';
+ $('#dist').innerHTML=[5,4,3,2,1].map(s=>{const a=L.c[s-1]/N,b=R.c[s-1]/RN,eq=s<A?(A-s)/(5-A):0;
+  return '<div class="dr"><span class="dl">'+s+'★</span><div class="bars"><i class="b1" style="width:'+(a*100)+'%"></i><i class="b2" style="width:'+(b*100)+'%"></i></div><div class="dv"><b>'+pl(a*100,1)+'%</b> <small>('+L.c[s-1]+')</small><span>'+pl(b*100,1)+'%</span></div><div class="eq">'+(eq?'= '+pl(eq,1)+' piątki':'')+'</div></div>'}).join('');
+}
+
+function table(){
+ const rows=[];
+ for(let i=snaps.length-1;i>=0&&rows.length<21;i--){
+  const s=snaps[i],p=snaps[i-1];let nw='-',na='-';
+  if(p){const dc=s.c.map((x,j)=>x-p.c[j]),dn=sum(dc);nw=(dn>0?'+':'')+dn;na=dn>0&&dc.every(x=>x>=0)?pl(avgOf(dc),2):(dc.some(x=>x<0)?'korekta Google':'-')}
+  rows.push('<tr><td>'+esc(fmtD(s.d))+'</td><td>'+sum(s.c)+'</td><td>'+pl(avgOf(s.c),3)+'</td><td>'+nw+'</td><td>'+na+'</td></tr>');
+ }
+ $('#tb').innerHTML=rows.join('');
+}
+
+function foot(){
+ const t=meta&&meta.run?new Date(meta.run):null;
+ let s='Dane: Mapy Google, wizytówka Steakownia. Stan na '+(t&&!isNaN(t)?t.toLocaleDateString('pl-PL',{day:'numeric',month:'numeric',year:'numeric'}):'1.12.2026')+' (kopia statyczna, nie odświeża się sama). Tematy opinii i imiona są przypisywane automatycznie, więc mogą zawierać pojedyncze pomyłki.';
+ $('#foot').innerHTML=s;
+}
+
+function all(){top();wins();feed();presets();draw();topics();crew();dist();table();foot()}
+
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;lim=6;$('#flt').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));feed()});
+$('#okres').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;per=+b.dataset.p;$('#okres').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));topics();crew()});
+$('#more').addEventListener('click',()=>{lim+=10;feed()});
+$('#feed').addEventListener('click',e=>{const b=e.target.closest('.lnk');if(!b)return;const li=b.closest('.rv'),o=li.classList.toggle('op');b.textContent=o?'Zwiń':'Rozwiń';b.setAttribute('aria-expanded',o)});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('qd'))d.open?opn.add(d.dataset.id):opn.delete(d.dataset.id)},true);
+['v','m'].forEach(id=>$('#'+id).addEventListener('input',()=>{touched=true;presets();draw()}));
+$('#pre').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;touched=true;$('#v').value=b.dataset.v;$('#m').value=b.dataset.m;presets();draw()});
+
+all();
+new ResizeObserver(()=>draw()).observe($('#chart'));
+
+(()=>{
+ const D=window.__DANE;
+ const arr=v=>Array.isArray(v)?v.map(String).slice(0,12):[];
+ const a=D.pomiary.filter(x=>Array.isArray(x.c)&&x.c.length===5&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.d))).map(x=>({d:String(x.d),c:x.c.map(v=>Math.max(0,+v||0))})).filter(x=>sum(x.c)>0);
+ if(a.length)snaps=a;
+ revs=D.opinie.filter(x=>x&&+x.s>=1&&+x.s<=5&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.est))).map(x=>({a:String(x.a||''),s:Math.round(+x.s),t:String(x.t||''),tx:!!x.tx,est:String(x.est),seen:String(x.seen||''),k:+x.k||0,q:!!x.q,o:!!x.o,p:+x.p||0,pl:arr(x.pl),pr:arr(x.pr),st:arr(x.st)}));
+ revs.sort((x,y)=>y.est.localeCompare(x.est)||y.seen.localeCompare(x.seen)||x.k-y.k);
+ meta={run:D.run,ok:true};
+ all();
+})();
+}
+</script>
+</body>
+</html>
