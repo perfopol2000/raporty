@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ocena Allora Ristorante w Google</title>
+<meta name="claude:search" content="Panel ocen restauracji z Map Google: dokładna średnia, rozkład gwiazdek, najnowsze opinie z filtrem bez odpowiedzi, tematy pochwał i skarg oraz osoby z obsługi, które goście chwalą i na które się skarżą. Suwaki pokazują, kiedy średnia dojdzie do kolejnego progu. Styl włoskiej trattorii w czerwieni i zieleni bazylii. Monitoring opinii, reputacja wizytówki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@500;600;700&display=swap">
+<style>
+/* panel informacyjny w stylu trattorii: czerwień pomidora w nagłówku, zieleń bazylii, oliwkowe złoto gwiazdek */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#16110f);--ink:light-dark(#2a1a14,#f6ebe4);--mut:light-dark(#7a5e52,#c9ada0);--line:light-dark(#efe1d6,#3b2b24);--pan:light-dark(#fbf3ec,#211815);--red:light-dark(#b8122b,#ff6b7d);--deep:light-dark(#8f0c20,#ff8f9c);--bas:light-dark(#2f6b3a,#8fd19b);--t1:light-dark(#c8102e,#6e0a19);--t2:light-dark(#8f0c20,#3a050d);--on:#fff4ef;--gold:#e0a526;--gi:light-dark(#8a6200,#ffd36b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip}
+b,strong{font-weight:700}
+h1,h2,.kv,.big,.wn,.cwn,.cwc{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(34px,5vw,52px);margin:0;text-wrap:balance}
+h1 em{font-style:italic}
+h2{font-size:30px;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--pan)}
+.sub{color:var(--mut);font-size:15px;margin:0 0 16px}
+.note{color:var(--mut);font-size:13px;margin:12px 0 0}
+.top{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--t1),var(--t2));color:var(--on);padding-bottom:34px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,#2f6b3a 0 40px,#fff4ef 40px 80px,#c8102e 80px 120px);opacity:.9}
+.top .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.leaf{width:74px;height:50px;display:block;margin:0 0 12px}
+.addr{font-size:15px;opacity:.85;margin:6px 0 0}
+.find{font-size:17px;margin:14px 0 0;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:rgb(255 244 239/.1);border:2px solid rgb(255 244 239/.35);border-radius:16px;padding:4px 18px}
+.kpi{padding:12px 0 10px;border-bottom:1px solid rgb(255 244 239/.22)}
+.kpi:nth-child(n+3){border-bottom:0}
+.kpi:nth-child(odd){padding-right:16px;border-right:1px solid rgb(255 244 239/.22)}
+.kpi:nth-child(even){padding-left:16px}
+.kl{font-size:14px;font-weight:600}
+.kv{font-size:clamp(34px,4.4vw,46px);white-space:nowrap;margin:2px 0;color:#fff}
+.ks{font-size:13px;opacity:.9}
+nav.nav{display:flex;gap:2px;padding:6px max(5vw,16px);border-bottom:2px solid var(--line);background:var(--bg);overflow-x:auto}
+nav.nav a{flex:none;color:var(--ink);text-decoration:none;padding:11px 14px;border-radius:999px;font-weight:700;font-size:15px}
+nav.nav a:hover{background:var(--pan);color:var(--red)}
+@media(min-width:900px){nav.nav{position:sticky;top:0;z-index:5}}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 56px}
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.win,.cw{border:2px solid var(--line);border-radius:14px;padding:12px 14px 14px;background:var(--bg)}
+.wl{font-size:14px;color:var(--mut);font-weight:600}
+.wn{font-size:clamp(30px,3.4vw,38px);white-space:nowrap}
+.wa{font-size:14px;margin:2px 0 8px}
+.wa b{color:var(--red);white-space:nowrap}
+.mini{display:grid;gap:3px}
+.mr{display:grid;grid-template-columns:1.6em minmax(0,1fr) 2.2em;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.mr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tr{display:block;height:6px;background:color-mix(in srgb,var(--bas) 14%,transparent);border-radius:99px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .6s ease}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.chip:hover{border-color:var(--red)}
+.chip:focus-visible,.btn2:focus-visible,nav.nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.feed{list-style:none;margin:12px 0 0;padding:0}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.rh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px}
+.st{color:var(--gold);letter-spacing:1px;white-space:nowrap;font-size:16px}
+.st i{font-style:normal;color:var(--line)}
+.au{font-weight:700}
+.dt,.ph{color:var(--mut)}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--bas) 14%,transparent);color:var(--bas);white-space:nowrap}
+.tag.no{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.tx{margin:4px 0 4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tx em{color:var(--mut)}
+.tg{margin:0;font-size:13px;color:var(--mut)}
+.tg b{color:var(--ink)}
+.btn2{font:700 16px Figtree,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--red);cursor:pointer;margin-top:10px}
+.big{font-size:clamp(38px,5vw,54px);margin:4px 0 4px;color:var(--red);font-style:italic}
+.fig{position:relative;height:300px;margin:10px 0 8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px Figtree,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.gl{stroke:var(--line)}
+.ln{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.ar{fill:color-mix(in srgb,var(--red) 11%,transparent);stroke:none}
+.th{stroke:var(--bas);stroke-width:2;stroke-dasharray:7 5}
+.lo{stroke:var(--gi);stroke-width:1.5;stroke-dasharray:3 5}
+svg .thl{fill:var(--bas);font-weight:700}
+svg .lol{fill:var(--gi);font-weight:700}
+.vl{stroke:var(--bas);stroke-width:1.5;stroke-dasharray:2 4}
+.p0{fill:var(--red)}
+.p1{fill:var(--bas);stroke:var(--bg);stroke-width:3}
+.ctl{display:grid;gap:4px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--red)}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.per{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.per p{margin:0;color:var(--mut);font-size:15px;max-width:70ch}
+.tp{display:grid;gap:5px;padding:11px 0;border-top:1px solid var(--line)}
+.tph{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700}
+.tph b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tph small{color:var(--mut);font-weight:600;font-size:14px}
+.tp .tr{height:10px}
+.tp .tr i{background:var(--bas)}
+.bad .tr i{background:var(--red)}
+.qt{margin:0;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.qt span{white-space:nowrap}
+.qd>summary{list-style:none;cursor:pointer;display:grid;gap:3px;border-radius:10px}
+.qd>summary::-webkit-details-marker{display:none}
+.qd>summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.qd .qt{display:block}
+.qd[open] .qt{display:none}
+.mo{font-size:14px;font-weight:700;color:var(--red);justify-self:start;padding:4px 0;min-height:30px}
+.mo .mx,.qd[open] .mo .mc{display:none}
+.qd[open] .mo .mx{display:inline}
+.qd:not([open]) .mo:hover{text-decoration:underline}
+.ql{list-style:none;margin:2px 0 0;padding:0 8px 0 0;max-height:min(70vh,520px);overflow:auto;overscroll-behavior:contain}
+.ql li{padding:10px 0;border-top:1px dashed var(--line);font-size:14px}
+.ql li:first-child{border-top:0;padding-top:0}
+.ql .rh{font-size:13px;gap:2px 8px}
+.ql .st{font-size:14px}
+.ql .tag{font-size:12px;padding:1px 8px}
+.ql p{margin:4px 0 0;overflow-wrap:anywhere;white-space:pre-line}
+.ql em{color:var(--mut)}
+.lnk{font:700 14px Figtree,sans-serif;color:var(--red);background:none;border:0;padding:2px 0;min-height:30px;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.lnk:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.rv.op .tx{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:pre-line}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.cw{display:grid;gap:4px;align-content:start;padding:16px 18px;border-top:6px solid var(--bas)}
+.cwn{font-size:28px;font-style:italic}
+.cwc{font-size:clamp(38px,4vw,48px);color:var(--red)}
+.cwc small{font:700 15px Figtree,sans-serif;color:var(--mut)}
+.cwm{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:700;color:var(--mut);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums}
+.dist{display:grid;gap:12px}
+.dr{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto auto;gap:4px 14px;align-items:center}
+.dl{font-weight:700;color:var(--gi);white-space:nowrap}
+.bars{display:grid;gap:4px}
+.b1,.b2{display:block;height:12px;border-radius:99px;background:var(--gold);transition:width .6s ease}
+.b2{height:8px;background:var(--red)}
+.dv{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dv b{color:var(--gi)}
+.dv small{color:var(--mut);font-size:13px}
+.dv span{color:var(--red);display:block;font-weight:700}
+.eq{font-size:14px;color:var(--mut);white-space:nowrap;text-align:right;min-width:6.5em}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:0 0 14px}
+.leg i{display:inline-block;width:14px;height:10px;border-radius:99px;margin-right:6px;vertical-align:middle}
+.foot{font-size:14px;color:var(--mut);padding-top:24px;padding-bottom:32px;border-top:2px solid var(--line)}
+.warn{color:var(--red);font-weight:700}
+@media(min-width:861px){.stick{position:sticky;top:64px;align-self:start}}
+@media(max-width:860px){.top .wrap,.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mini{display:none}.wn{font-size:28px}.win{padding:10px}.kpis{padding:2px 12px}.dr{grid-template-columns:2.4em minmax(0,1fr) auto}.eq{grid-column:2/-1;text-align:left}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.b1,.b2,.tr i{transition:none}}
+.h2b{margin-top:44px}
+.cw.bad{border-style:dashed}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <svg class="leaf" viewBox="0 0 74 50" aria-hidden="true"><path d="M37 46C20 40 8 28 10 6c16 2 27 14 27 40z" fill="#2f6b3a"/><path d="M37 46C54 40 66 28 64 6 48 8 37 20 37 46z" fill="#3f8a4c"/><path d="M37 46C31 30 22 18 12 9M37 46c6-16 15-28 25-37" stroke="#bfe3c5" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+   <h1>Ocena <em>Allora Ristorante</em> w Google</h1>
+   <p class="addr">Kuchnia włoska, Wilcza 19, Warszawa</p>
+   <p class="find" id="find">Nowe oceny są wyraźnie lepsze od średniej z całej historii.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="nav" aria-label="Sekcje">
+ <a href="#ostatnio">Ostatnio</a><a href="#prognoza">Prognoza</a><a href="#opinie">Co chwalą</a><a href="#problemy">Problemy</a><a href="#zaloga">Obsługa</a><a href="#skargi">Skargi</a><a href="#rozklad">Rozkład</a><a href="#dziennik">Dziennik</a>
+</nav>
+<main>
+<section class="band" id="ostatnio">
+ <div class="wrap g2">
+  <div>
+   <h2>Ostatnio wpadło</h2>
+   <p class="sub">Nowe oceny z wizytówki, odświeżane automatycznie raz dziennie. Daty starszych opinii są przybliżone, bo Google podaje je jako „miesiąc temu”.</p>
+   <div class="wins" id="wins"></div>
+   <div class="chips" id="flt" role="group" aria-label="Filtr opinii">
+    <button class="chip" data-f="all" aria-pressed="true">Wszystkie</button>
+    <button class="chip" data-f="un" aria-pressed="false">Bez odpowiedzi</button>
+    <button class="chip" data-f="low" aria-pressed="false">1-3★</button>
+   </div>
+   <ul class="feed" id="feed"></ul>
+   <button class="btn2" id="more" hidden>Pokaż więcej</button>
+  </div>
+  <div id="prognoza" class="stick">
+   <h2>Kiedy wizytówka pokaże 4,7</h2>
+   <p class="big" id="eta">-</p>
+   <p class="sub" id="etaSub"></p>
+   <div class="fig"><svg id="chart" role="img" aria-label="Prognoza dokładnej średniej ocen w kolejnych miesiącach"></svg></div>
+   <div class="ctl">
+    <label for="v">Nowych ocen miesięcznie <output id="vo" for="v"></output></label>
+    <input type="range" id="v" min="10" max="200" step="5" value="55">
+    <label for="m">Średnia nowych ocen <output id="mo" for="m"></output></label>
+    <input type="range" id="m" min="4" max="5" step="0.01" value="4.76">
+    <div class="chips" id="pre" role="group" aria-label="Scenariusze"></div>
+   </div>
+   <p class="note">Scenariusz, nie prognoza Google: zakłada stałe tempo i stałą średnią nowych ocen. Ustawienia startowe pochodzą z ostatnich 90 dni. Poniżej 4,55 wizytówka spadnie do 4,5.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="opinie">
+ <div class="wrap">
+  <div class="per">
+   <p>Co piszą goście w treści opinii: tematy i imiona z <b id="perL">ostatnich 90 dni</b>. Jedna opinia może dotyczyć kilku tematów.</p>
+   <div class="chips" id="okres" role="group" aria-label="Okres analizy">
+    <button class="chip" data-p="30" aria-pressed="false">30 dni</button>
+    <button class="chip" data-p="90" aria-pressed="true">90 dni</button>
+   </div>
+  </div>
+  <div class="g2">
+   <div>
+    <h2>Co goście chwalą</h2>
+    <p class="sub" id="plSub"></p>
+    <div id="plList"></div>
+   </div>
+   <div id="problemy">
+    <h2>Co jest problemem</h2>
+    <p class="sub" id="prSub"></p>
+    <div id="prList"></div>
+    <p class="note" id="prNote"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="zaloga">
+ <div class="wrap">
+  <h2>Kogo z obsługi chwalą</h2>
+  <p class="sub" id="stSub"></p>
+  <div class="crew" id="crew"></div>
+  <p class="note">Imiona tak, jak zapisali je goście, sprowadzone do jednej formy (np. „Patrick”, „Patryka” to Patryk). Liczone są tylko pozytywne wzmianki.</p>
+  <h2 class="h2b" id="skargi">Na kogo narzekają</h2>
+  <p class="sub" id="snSub"></p>
+  <div class="crew" id="crewBad"></div>
+  <p class="note">Imiona z opinii, w których gość skarży się na konkretną osobę z obsługi, sprowadzone do jednej formy. „Bez imienia” to skargi na obsługę, w których nikt nie został wymieniony z imienia.</p>
+ </div>
+</section>
+
+<section class="band alt" id="rozklad">
+ <div class="wrap g2">
+  <div>
+   <h2 id="distH">Wśród nowych ocen jest mniej jedynek</h2>
+   <div class="leg"><span><i style="background:var(--gold)"></i>cała historia (liczba ocen)</span><span><i style="background:var(--red)"></i><span id="legR">ostatnie 90 dni</span></span></div>
+   <div class="dist" id="dist"></div>
+   <p class="note">„= piątki”: ile ocen 5★ trzeba, żeby zrównoważyć jedną taką ocenę przy obecnej średniej.</p>
+  </div>
+  <div id="dziennik">
+   <h2>Dziennik pomiarów</h2>
+   <p class="sub">Dokładne liczby ocen z wykresu w Mapach, zapisywane codziennie. Google aktualizuje je z opóźnieniem do 2 tygodni, dlatego porównuj tydzień do tygodnia.</p>
+   <div class="scroll"><table><thead><tr><th>Data</th><th>Ocen</th><th>Średnia</th><th>Nowe</th><th>Ich średnia</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="band foot"><div class="wrap" id="foot">Dane: Mapy Google, wizytówka Allora Ristorante. Pierwszy odczyt: 14.12.2026.</div></footer>
+<script>window.__DANE={"pomiary":[{"d":"2026-12-14","c":[55,58,90,124,1396]},{"d":"2026-12-15","c":[55,58,90,124,1396]},{"d":"2026-12-17","c":[55,58,90,124,1397]}],"opinie":[{"id":"r28vl23jxj4b","a":"Kinga Kubel","s":5,"t":"Pyszne jedzenie, dobre wino, profesjonalna obsługa. Wspaniałe przeżycie na pewno wrócę.","est":"2026-12-13","q":1,"o":0,"p":0,"seen":"2026-12-14","k":0,"tx":1,"pl":["jedzenie","napoje","obsluga"]},{"id":"r7o5h8sd2m5","a":"Natalia Niklas","s":5,"t":"Pyszne jedzenie i najlepsza obsługa w Warszawie. Zawsze czuję się tam tak samo dobrze ☺️ polecam!","est":"2026-12-13","q":1,"o":0,"p":0,"seen":"2026-12-14","k":1,"tx":1,"pl":["jedzenie","obsluga"]},{"id":"ryci5dth9j9","a":"Katarzyna Aleksandrowicz","s":5,"t":"Wspaniale!!! Jedzenie TOP! Obsługa fantastyczna, przemiły p.Marcin, który zadbał o nas w sposób profesjonalny, miły i uprzejmy!\nWrócimy i to nie raz😎🥰😊","est":"2026-12-13","q":1,"o":0,"p":0,"seen":"2026-12-14","k":2,"tx":1,"pl":["jedzenie","obsluga"],"st":["Marcin"]},{"id":"rbe283bx8rc","a":"MAGDALENA EWA Zukowska Sanchez","s":5,"t":"Fenomenalne jedzenie. Świetna obsługa. Dziękujemy Marcin za rekomendacje.","est":"2026-12-13","q":1,"o":0,"p":0,"seen":"2026-12-14","k":3,"tx":1,"pl":["jedzenie","obsluga"],"st":["Marcin"]},{"id":"r20lzty3p5zf","a":"Kamila Bołtuć","s":5,"est":"2026-12-12","q":1,"o":0,"p":0,"seen":"2026-12-14","k":4},{"id":"rpp1s0tvxnc","a":"Katarzyna Zawadzka","s":4,"t":"Na pewno najlepsze tiramisu w Warszawie. Ogólnie kuchnia bardzo spoko. Na minus to straszny tłok w środku i bardzo blisko poustawiane stoliki przez co jest jeszcze większy gwar. No i jest drogo ale to wybiera się świadomie.","est":"2026-12-12","q":1,"o":1,"p":0,"seen":"2026-12-14","k":5,"tx":1,"pl":["desery","jedzenie"],"pr":["lokal","cena"]},{"id":"r17vexhqxf3a","a":"Michał M","s":5,"est":"2026-12-12","q":1,"o":1,"p":0,"seen":"2026-12-14","k":6},{"id":"r6keuwzf4dz","a":"Flavia Lushi","s":5,"est":"2026-12-11","q":1,"o":1,"p":0,"seen":"2026-12-14","k":7},{"id":"r3tpk0cflrb","a":"Kacper Owiesek","s":4,"t":"Patryk fajny gość.","est":"2026-12-11","q":1,"o":1,"p":0,"seen":"2026-12-14","k":8,"tx":1,"pl":["obsluga"],"st":["Patryk"]},{"id":"rf7bqdu3r37","a":"Filip Majewski","s":5,"est":"2026-12-11","q":1,"o":1,"p":0,"seen":"2026-12-14","k":9},{"id":"rgam9yivnjd","a":"Marcin Blonski","s":4,"t":"Porcje są małe, moje ravioli składały się z 6 kawałków, co nie byłoby złe, ale smak był daleki od moich oczekiwań. Miały być cacio e pepe. Ale to nie miało nic wspólnego z tym smakiem, który pamiętam z Rzymu. Więc ogólnie - niezbyt dobre i dość drogie.","est":"2026-12-11","q":1,"o":1,"p":0,"seen":"2026-12-14","k":10,"tx":1,"pr":["cena","jakosc"]},{"id":"r152r1xmuff7","a":"Natalia Sobolewska","s":5,"t":"Pan Patryk był świetnym kelnerem, bardzo dziękujemy :)","est":"2026-12-11","q":1,"o":1,"p":0,"seen":"2026-12-14","k":11,"tx":1,"pl":["obsluga"],"st":["Patryk"]},{"id":"r2at2u30j68k","a":"Kinga","s":5,"est":"2026-12-11","q":1,"o":1,"p":0,"seen":"2026-12-14","k":12},{"id":"r132s5a4dqp5","a":"Magdalena Kluczek","s":5,"est":"2026-12-10","q":1,"o":1,"p":0,"seen":"2026-12-14","k":13},{"id":"r2bpfm4zagl3","a":"Alexander Swietochowski","s":4,"est":"2026-12-10","q":1,"o":1,"p":0,"seen":"2026-12-14","k":14},{"id":"r1wwfslpxnco","a":"Tomasz Kawczyński","s":5,"t":"Jak zawsze, doskonałe jedzenie, wspaniała atmosfera i miła i pomocna obsługa (Agata)","est":"2026-12-09","q":1,"o":1,"p":0,"seen":"2026-12-14","k":15,"tx":1,"pl":["jedzenie","klimat","obsluga"],"st":["Agata"]},{"id":"rmcnx73vywa","a":"Bartek Kowalski","s":5,"est":"2026-12-08","q":1,"o":1,"p":0,"seen":"2026-12-14","k":16},{"id":"r1b52qh316p2","a":"Michalina","s":1,"t":"Bardzo rozczarowujące podejście do gości. Przyszliśmy do restauracji w poniedziałek o godzinie 19:30 i od razu poinformowano nas, że nie ma już wolnych stolików, nie proponując nawet możliwości poczekania. Rozumiem, że restauracja może być pełna, jednak nawet w poniedziałkowy wieczór nie wykazano najmniejszej chęci znalezienia rozwiązania. Zabrakło podstawowej gościnności i zainteresowania klientem. Po takim doświadczeniu zdecydowanie nie mamy ochoty wracać.","est":"2026-12-08","q":1,"o":0,"p":0,"seen":"2026-12-14","k":17,"tx":1,"pr":["rezerwacja","obsluga"]},{"id":"r24hzwzfjinw","a":"Franco Ramos","s":5,"est":"2026-12-04","q":0,"o":1,"p":0,"seen":"2026-12-14","k":18},{"id":"r1ts228vhpxq","a":"Julia Podbielska","s":1,"t":"OGROMNE ROZCZAROWANIE I ABSOLUTNY SKANDAL!\n\nAllora była do tej pory jedną z moich ulubionych restauracji. Wielokrotnie ją polecałam znajomym, z przyjemnością do niej wracałam i miałam o niej naprawdę bardzo dobre zdanie. Po ostatniej wizycie niestety wiem, że już nigdy tam nie wrócę.\n\nW piątek byłyśmy w pięć osób, świętując urodziny przyjaciółki. Rezerwacja była dokonana na godzinę 19:00–21:00. Co więcej, o 19:01 restauracja samodzielnie zmieniła godzinę rezerwacji na 18:45, bez naszej wiedzy i zgody. Już samo to jest absolutnie niedopuszczalne.\n\nPodczas podawania dania głównego miałyśmy otwartą kolejną butelkę wina. Kelner poinformował nas, że zostało nam jeszcze 20 minut rezerwacji. Chwilę później przyszedł i oznajmił, że już nas rozlicza. Następnie usłyszałyśmy: „Przepraszam, drogie panie, żadnego dodatkowego miejsca dla was nie ma, musicie wyjść”.\n\nTo, co wydarzyło się później, było już szczytem braku kultury i profesjonalizmu. Kelner zaproponował, że rozleje nam otwartą butelkę wina, z której została mniej więcej połowa, po czym zabrał numerek do szatni i przyniósł nam kurtki do ręki, mimo że jedna z nas miała jeszcze pół kieliszka wina! Trudno o bardziej dosłowne i upokarzające wyproszenie gości z restauracji.\n\nI teraz najważniejsze: zostawiłyśmy w restauracji około 1000 zł za kolację, z której zostałyśmy wyproszone, oraz ponad 100 zł napiwku (12,5%) za obsługę, która potraktowała nas w ten sposób. Absurd i kompletna żenada!\n\nNie chodzi o to, że restauracja ma określony czas rezerwacji. Doskonale rozumiemy, że lokale organizują pracę i stoliki. Chodzi o sposób traktowania klientów. Można poinformować o kończącej się rezerwacji z klasą, zapytać, czy wszystko w porządku, zaproponować rozwiązanie, pozwolić gościom spokojnie dokończyć wino. Można zachować się profesjonalnie. Tutaj nie zrobiono absolutnie nic z tych rzeczy.\n\nUrodziny przyjaciółki, kolacja za 1000 zł, otwarta butelka wina i atmosfera, którą obsługa w jednej chwili zamieniła w poczucie zażenowania i","est":"2026-12-04","q":0,"o":0,"p":0,"seen":"2026-12-14","k":19,"tx":1,"pr":["rezerwacja","obsluga"]},{"id":"r23prm0dokq0","a":"Izabela ZJADEWICZ","s":5,"est":"2026-12-04","q":0,"o":1,"p":0,"seen":"2026-12-14","k":20},{"id":"r24sawh1y715","a":"Mala Mala","s":5,"t":"Smaczne jedzenie, piękny wystrój, świetny klimat, szybka obsługa i miła, szybko podanie jedzenie","est":"2026-12-04","q":0,"o":1,"p":0,"seen":"2026-12-14","k":21,"tx":1,"pl":["jedzenie","klimat","obsluga"]},{"id":"rnb3lh6ztf8","a":"Ekaterina Provotorova","s":5,"est":"2026-12-04","q":0,"o":1,"p":0,"seen":"2026-12-14","k":22},{"id":"rvbc907hoj8","a":"Андрій Кромпащик","s":5,"est":"2026-12-04","q":0,"o":1,"p":0,"seen":"2026-12-14","k":23},{"id":"r1eub7xllpls","a":"Jolanta czerwińska","s":5,"est":"2026-11-27","q":0,"o":1,"p":0,"seen":"2026-12-14","k":24},{"id":"r61unr03bp6","a":"Maciej Stelmachowski","s":5,"t":"Fajna klimatyczna knajpa z dobrym jedzeniem, ragu z dzika i carbonara top, tatar bardzo delikatny. To raczej nie ostatnia wizyta :)","est":"2026-11-27","q":0,"o":1,"p":0,"seen":"2026-12-14","k":25,"tx":1,"pl":["klimat","jedzenie","makarony","przystawki"]},{"id":"r6j69urm14h","a":"Ewa Szepietowska","s":5,"t":"Właśnie wyszliśmy z restauracji Allora i jesteśmy absolutnie zachwyceni - nasza ocena to zdecydowanie 11/10! Wszystko było przepyszne – śmiało mogę powiedzieć, że smakowało nam dużo bardziej niż podczas naszego ostatniego pobytu w Rzymie :)\nNo i do tego pan Jarek, który nas obsługiwał – niezwykle miły, przesympatyczny człowiek, dzięki któremu czuliśmy się naprawdę mega swobodnie :)\nZ ogromną przyjemnością będziemy tu wracać! Od dziś, jeśli włoska restauracja w Warszawie, to tylko Allora! Polecamy z całego serca! ❤️","est":"2026-11-27","q":0,"o":1,"p":0,"seen":"2026-12-14","k":26,"tx":1,"pl":["jedzenie","obsluga"],"st":["Jarek"]},{"id":"r2g7i8k68jno","a":"Łukasz","s":5,"t":"Jeśli chcecie poczuć włoskie smaki i klimat w Warszawie to zdecydowanie polecam to miejsce. Bardzo dobre jedzenie, fajny wystrój i miła obsługa","est":"2026-11-27","q":0,"o":1,"p":1,"seen":"2026-12-14","k":27,"tx":1,"pl":["jedzenie","klimat","obsluga"]},{"id":"r60b0x74t33","a":"Edyta Tecław","s":5,"est":"2026-11-27","q":0,"o":1,"p":0,"seen":"2026-12-14","k":28},{"id":"rgesvmt3zpr","a":"Alessandro Tec","s":5,"t":"Super jedzenie i super obsługa, specjalne podziękowania dla Patryka :)","est":"2026-11-27","q":0,"o":1,"p":0,"seen":"2026-12-14","k":29,"tx":1,"pl":["jedzenie","obsluga"],"st":["Patryk"]},{"id":"rkd03p64q59","a":"Agata Junko","s":5,"est":"2026-11-27","q":0,"o":1,"p":0,"seen":"2026-12-14","k":30},{"id":"r1tribj0hay4","a":"Hania Junko","s":5,"t":"Obsługa jest super, bardzo mili panowie, a klimat JEST PRZEPIĘKNIE. A jedzenie jest okej ale trochę drogie lecz i tak lokal zasługuje na 5 gwiazdek","est":"2026-11-27","q":0,"o":1,"p":0,"seen":"2026-12-14","k":31,"tx":1,"pl":["obsluga","klimat","jedzenie"],"pr":["cena"]},{"id":"ruzmkyba00x","a":"C CC","s":5,"est":"2026-11-27","q":0,"o":1,"p":0,"seen":"2026-12-14","k":32},{"id":"r22ovd8y6fa9","a":"Morgan","s":5,"t":"Olga była niesamowita, podobnie jak jedzenie i atmosfera! Specjalne podziękowania za przepyszny bezglutenowy makaron.","est":"2026-11-27","q":0,"o":1,"p":1,"seen":"2026-12-14","k":33,"tx":1,"pl":["obsluga","jedzenie","klimat","makarony"],"st":["Olga"]},{"id":"r23x87m9b5tp","a":"Michał Siemaszkiewicz","s":5,"est":"2026-11-27","q":0,"o":1,"p":0,"seen":"2026-12-14","k":34},{"id":"r25lwuix79us","a":"Cezary Rogula","s":5,"t":"Pyszne jedzenie, naprawdę pyszne! Makaron poezja, przystawkami się dzieliliśmy, były tak dobre, pyszna focaccia, a co do deserów to po prostu wzięliśmy wszystkie z karty, palce lizać!","est":"2026-11-20","q":0,"o":1,"p":1,"seen":"2026-12-14","k":35,"tx":1,"pl":["jedzenie","makarony","przystawki","desery"]},{"id":"r1s2hu5mmb3m","a":"Antoni Komsta","s":5,"t":"Polecam kelnera Jacka, najlepsza obsługa w mieście!","est":"2026-11-20","q":0,"o":1,"p":0,"seen":"2026-12-14","k":36,"tx":1,"pl":["obsluga"],"st":["Jacek"]},{"id":"r1poeamke8ls","a":"Mateusz Schellenberger","s":5,"t":"Pyszna polenta z żebrem i makaron z palonym masłem z orzechem laskowym. Krótka wizyta ale bardzo przyjemna","est":"2026-11-20","q":0,"o":1,"p":0,"seen":"2026-12-14","k":37,"tx":1,"pl":["jedzenie","makarony"]},{"id":"r1ama7zhd4dm","a":"Matilde Matvere","s":5,"t":"Absolutnie oszałamiające! Od Pornstar Martini po deser! Atmosfera jest niesamowita!","est":"2026-11-20","q":0,"o":1,"p":0,"seen":"2026-12-14","k":38,"tx":1,"pl":["napoje","desery","klimat"]},{"id":"r24p9pfptbax","a":"An Nguyễn","s":5,"t":"Miałem wspaniałe doświadczenie kulinarne w Allora! Spróbowaliśmy kilku dań i każde było absolutnie pyszne. Makaron z małżami był pełen smaku, pięknie przygotowany i idealnie ugotowany. Stek wołowy był delikatny, soczysty i idealnie wysmażony. Smażone kalmary były kolejnym hitem – chrupiące na zewnątrz, delikatne w środku i bardzo smaczne.\n\nNa koniec zamówiliśmy tiramisu, które było idealnym deserem! Kremowe, delikatne i cudownie zbalansowane, stanowiło idealne zwieńczenie naszego posiłku.\n\nJakość jedzenia, prezentacja i ogólne wrażenia kulinarne były doskonałe. Wszystko idealnie do siebie pasowało, dzięki czemu nasza wizyta była naprawdę przyjemna. Zdecydowanie warto tu wrócić. Gorąco polecam! ❤️","est":"2026-11-20","q":0,"o":1,"p":0,"seen":"2026-12-14","k":39,"tx":1,"pl":["makarony","jedzenie","przystawki","desery"]},{"id":"r1wn252b3d2","a":"Igor Kaczmarski","s":5,"t":"Wspaniała restauracja! Super klimat, przepyszne jedzenie i przemiła obsługa ❤️","est":"2026-11-20","q":0,"o":1,"p":0,"seen":"2026-12-14","k":40,"tx":1,"pl":["klimat","jedzenie","obsluga"]},{"id":"rshz5935v41","a":"Kalina Woźniak","s":5,"t":"Niezmiennie pyszne jedzonko - makarony top. Przyjemne wnętrze, klimat i bardzo sympatyczna obsługa. :)","est":"2026-11-13","q":0,"o":1,"p":0,"seen":"2026-12-14","k":41,"tx":1,"pl":["jedzenie","makarony","klimat","obsluga"]},{"id":"r24u2htqey80","a":"Kacper Zajkowski","s":5,"t":"Nigdy nie jadłem tak dobrego szpinaku. Kelner Patryk super","est":"2026-11-13","q":0,"o":1,"p":0,"seen":"2026-12-14","k":42,"tx":1,"pl":["jedzenie","obsluga"],"st":["Patryk"]},{"id":"rrmg5agx8qx","a":"Michał Orych","s":2,"est":"2026-10-30","q":0,"o":0,"p":0,"seen":"2026-12-14","k":43},{"id":"r2al34d9icxf","a":"Panters0n","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":44},{"id":"rwajcz1fk9u","a":"M O","s":5,"t":"Super miejsce na mapie Warszawy, piękne wnętrze, pyszne jedzenie , super obsługa.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":45,"tx":1,"pl":["klimat","jedzenie","obsluga"]},{"id":"r1vjvj49n0pf","a":"Patryk Pyrz","s":5,"t":"Jedzenie naprawdę topka (danie główne, wino idealnie dobrane, a na koniec deser wspaniały lodowy) , klimat kameralny i przytulny. Obsługiwał nas Pan Patryk i dosłownie czyta klientom myślach 😊. Wspaniale doświadczenie, napewno tu wrócimy 👍🏼","est":"2026-10-30","q":0,"o":1,"p":1,"seen":"2026-12-14","k":46,"tx":1,"pl":["jedzenie","napoje","desery","klimat","obsluga"],"st":["Patryk"]},{"id":"rv89nddp3o7","a":"Ola Popławska","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":47},{"id":"rpf24631jtx","a":"Michał Świder","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":48},{"id":"r1xx3ei8rqga","a":"Michal Stefanski","s":4,"t":"Jak idę do restauracji premium to oczekuje doświadczenia premium a tu wszystko jest poprawne ale absolutnie nie adekwatne do cen. Makarony ok, ale to nie jest poziom La luce, stek za 170 PLN w yes butcher zjesz dużo smaczniejszy. Obsługa, znowu, poprawna, ale jak place blisko 1000 PLN rachunek to oczekuje że będzie wybitna.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":49,"tx":1,"pr":["cena","jakosc"]},{"id":"r29b7lnefu3p","a":"Magdalena Ziajor","s":5,"t":"Świetne miejsce i obsługa na najwyższym poziomie! :)","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":50,"tx":1,"pl":["klimat","obsluga"]},{"id":"rdemexdlvub","a":"Artur Neufeld","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":51},{"id":"r61y881e5j2","a":"Justyna zapolnik","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":52},{"id":"r23squasmr1d","a":"George Chronaios","s":2,"est":"2026-10-30","q":0,"o":0,"p":0,"seen":"2026-12-14","k":53},{"id":"reui6k6139r","a":"Julia Wilemska","s":5,"t":"Wybraliśmy tą restaurację z przypadku kierując się miejscem, opiniami, wystrojem i oczywiście kuchnią. Nie ukrywam Pan Marcin obsługujący nas dzisiaj zrobił na nas wrażenie pod kątem kontaktu, doradzenia co do dań i karty win :) Zdecydowanie interakcja z Klientem i pełen profesjonalizm, a fakt bycia zaopiekowaniem przez cały pobyt w restauracji należy na wielki plus! Będziemy tu wpadać zdecydowanie częściej - nie tylko na randkę, ale także na spotkania z przyjaciółmi 🫶 Do zobaczenia i jeszcze raz dziękujemy Panu Marcinowi za cudny wieczór!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":54,"tx":1,"pl":["obsluga","napoje"],"st":["Marcin"]},{"id":"rvkmo1bpt0e","a":"Adam Sekita","s":5,"t":"Świetne miejsce z wyjątkową obsługą","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":55,"tx":1,"pl":["klimat","obsluga"]},{"id":"rfmvn8d5e6z","a":"Monika Pasik","s":5,"t":"Super klimat i jedzenie. Obsluga na medal","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":56,"tx":1,"pl":["klimat","jedzenie","obsluga"]},{"id":"r1052rzl8mr1","a":"Laura Gawin","s":5,"t":"Ogromne podziękowania dla Pana Marcina! 😊 Świetnie doradzał, znał się na rzeczy i sprawił, że nasza kolacja była nie tylko pyszna, ale stała się prawdziwym doświadczeniem kulinarnym! Takiej obsługi się nie zapomina. Panie Marcinie, kawał dobrej roboty! 👏❤","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":57,"tx":1,"pl":["obsluga","jedzenie"],"st":["Marcin"]},{"id":"rg251316iio","a":"Olek Kaczmarczyk","s":5,"t":"Bardzo dobre polecam.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":58,"tx":1,"pl":["jedzenie"]},{"id":"rlb39j6ocif","a":"Michał Kaczmarczyk","s":5,"t":"Pan Marcin pierwsza klasa","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":59,"tx":1,"pl":["obsluga"],"st":["Marcin"]},{"id":"r22gxlss4jni","a":"Ewa Posłuszna","s":5,"t":"Obsługa Jacka fenomenalna!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":60,"tx":1,"pl":["obsluga"],"st":["Jacek"]},{"id":"rg319ghr1tp","a":"Somewhere Nice","s":5,"t":"Wspaniały posiłek w Allora! Zachwyciliśmy się tatarem wołowym na brioszce, chrupiącymi kalmarami i cukinią z ricottą i migdałami – przepysznym wyborem przystawek, wszystkie pięknie podane. Fettuccine z białym ragù i wiórkami truflowymi było szczególnie godne uwagi: bogate, pełne smaku i hojnie posypane truflami. Zdecydowanie warto tu wrócić.\n\nNa koniec zamówiliśmy tiramisu, które było idealnym zwieńczeniem pysznego posiłku. Szczególne podziękowania dla Patryka za tak wspaniałą opiekę i uczynienie naszej wizyty jeszcze przyjemniejszą.\n\nDoskonały wybór włoskiej kuchni w Warszawie. Gorąco polecamy i chętnie tu wrócimy!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":61,"tx":1,"pl":["przystawki","makarony","desery","obsluga"],"st":["Patryk"]},{"id":"r21miygw3oju","a":"Luiza","s":5,"t":"nic dodać nic ująć! świetne miejsce pyszne jedzonko i profesjonalna obsługa Pana Patryka:))","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":62,"tx":1,"pl":["klimat","jedzenie","obsluga"],"st":["Patryk"]},{"id":"r2m29l4kboo","a":"Marta Szkiełko","s":5,"t":"To wyjatkowe miejsce, które zachwyca od samego progu.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":63,"tx":1,"pl":["klimat"]},{"id":"r1c69v0msyw5","a":"Nil Pancholi","s":5,"t":"Dobre jedzenie. Miła obsługa. Jacek i Jarek są najlepsi ✌️✌️. Na pewno wrócimy.✌️","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":64,"tx":1,"pl":["jedzenie","obsluga"],"st":["Jacek","Jarek"]},{"id":"r1u5kdihos82","a":"Tamara Karpenko","s":3,"t":"Muszę przyznać, że jedzenie jest pyszne. Niestety, obsługa jest fatalna. To moja druga wizyta w tym miejscu. Zarezerwowałem stolik dla jednej osoby wcześniej. Przyszedłem wcześniej i zaproponowano mi poczekanie przy barze. Chociaż od tamtej pory jeden mały stolik był pusty. I zgaduję, że nadal nie zaproponowano mi zajęcia mojego. Zamówiłem więc jedzenie, spodziewając się, że dostanę je od razu po otrzymaniu rezerwacji. Nic z tego. Moje jedzenie przyszło wcześniej, a stolika nadal nie!\n\nPodsumowując, nie rezerwujcie, bo i tak nie dostaniecie swojego miejsca. I nie przychodźcie sami, po prostu zostańcie w domu.","est":"2026-10-30","q":0,"o":0,"p":0,"seen":"2026-12-14","k":65,"tx":1,"pl":["jedzenie"],"pr":["rezerwacja","obsluga"]},{"id":"r1tpjbuk5pjr","a":"Sonja Schwez","s":5,"t":"Wszystko super, polecam serdecznie 🫶","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":66,"tx":1},{"id":"r1ad2lipkven","a":"Natasza Godlewska","s":5,"t":"obsługa super jedzenie pyszne","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":67,"tx":1,"pl":["obsluga","jedzenie"]},{"id":"r18b6e3f2w4v","a":"Roman Maksymets","s":5,"t":"Najlepsze miejsce na świecie!!!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":68,"tx":1,"pl":["klimat"]},{"id":"r1kcx8lpbfvf","a":"Ramón Scherrer","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":69},{"id":"r2ca7x9xkbs7","a":"Łukasz","s":5,"t":"Świetny klimat i bardzo pyszne miejsce. Warto pomyśleć o rezerwacji szczególnie w okolicy weekendu 😅\nBardzo uprzejma i profesjonalna obsługa i sezonowe menu z grzybami 🫠","est":"2026-10-30","q":0,"o":1,"p":3,"seen":"2026-12-14","k":70,"tx":1,"pl":["klimat","jedzenie","obsluga"]},{"id":"r24s5c5ibas9","a":"Sinelnukov Nikita","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":71},{"id":"r16dgwg3jtr7","a":"Emma van Woerdekom","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":72},{"id":"r1hkbtdbhabk","a":"Marek","s":3,"t":"Miejsce ogólnie całkiem fajne i przyjemne, ale mam wrażenie, że lepiej wygląda, niż smakuje. Carbonara była na pierwszy rzut oka dobra, jednak zdecydowanie za mocno przesolona, a jajko miało dość dziwną konsystencję, przez co całość nie przypominała dobrej, klasycznej carbonary. Ravioli również były przesolone. Szkoda, bo samo miejsce robi dobre wrażenie, ale jedzenie niestety nie do końca spełniło oczekiwania.","est":"2026-10-30","q":0,"o":0,"p":0,"seen":"2026-12-14","k":73,"tx":1,"pl":["klimat"],"pr":["jakosc"]},{"id":"rsnmfx204pv","a":"Bart B","s":5,"t":"Podziękowania dla Pani Agaty za bardzo miłą obsługę.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":74,"tx":1,"pl":["obsluga"],"st":["Agata"]},{"id":"r14g006dfzqf","a":"Dawid Korpikiewicz","s":5,"t":"Wspaniała obsługa ze strony Pana Patryka, polecamy!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":75,"tx":1,"pl":["obsluga"],"st":["Patryk"]},{"id":"r1skirqtpyuw","a":"Marcel Dębek","s":5,"t":"Pyszne jedzenie obsługa oczywiście też. Najlepsza kelnerka pani Agata.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":76,"tx":1,"pl":["jedzenie","obsluga"],"st":["Agata"]},{"id":"ro2j1ci30yy","a":"Iwona Zawadzka","s":3,"t":"Przerost formy nad treścią jesli chodzi o menu. Mikroporcje. Smak przeciętny. Ceny wygórowane. Na szczęście całą kolację uratował świetny kelner. Wnętrze piękne. Ale zdecydowanie kuchnia do poprawy.","est":"2026-10-30","q":0,"o":0,"p":0,"seen":"2026-12-14","k":77,"tx":1,"pl":["obsluga","klimat"],"pr":["cena","jakosc"]},{"id":"r2clfnlgzhh1","a":"Magdalena Sokołowska","s":5,"t":"Pyszne jedzenie, profesjonalna obsługa! Wszystko super! Bardzo polecam!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":78,"tx":1,"pl":["jedzenie","obsluga"]},{"id":"r22hsuad461l","a":"Wera Cool","s":5,"t":"Wszystko przepyszne, wspaniały klimat!!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":79,"tx":1,"pl":["jedzenie","klimat"]},{"id":"rbaberk6hcy","a":"Paweł Marciniak","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":80},{"id":"r20ns90k2j0n","a":"Kamil","s":5,"t":"Piękne, stylowe wnętrze.\nKuchnia perfekcyjna.\nDziękujemy za opiekę Pani Agacie :)\nNie mogę się doczekać aż wrócę do tego miejsca.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":81,"tx":1,"pl":["klimat","jedzenie","obsluga"],"st":["Agata"]},{"id":"rkp6i6mimfb","a":"Aneta Wójcik","s":5,"t":"Pyszne jedzenie, przyjemne wnętrze, polecam!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":82,"tx":1,"pl":["jedzenie","klimat"]},{"id":"r2g0uuyeymee","a":"Michał","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":83},{"id":"r3os6k3b80z","a":"Filip Szymioł","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":84},{"id":"r1a3dah9dnuh","a":"Di","s":5,"t":"Fantastyczna włoska restauracja, w której można poczuć prawdziwy smak Italii. Dania przygotowane z najwyższej jakości składników, pełne aromatu i autentycznych włoskich smaków. Przystawki absolutnie doskonałe, a makarony wysmienicie doprawione i przygotowane al dente. Do tego bardzo miła obsługa i przytulna atmosfera. Czuć pasję do gotowania oraz dbałość o każdy szczegół. Klimatyczne wnętrze, świetna obsługa i doskonałe jedzenie sprawiają, że każda wizyta jest prawdziwą przyjemnością. Zdecydowanie jedno z tych miejsc, do których chce się wracać. Gorąco polecam!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":85,"tx":1,"pl":["jedzenie","przystawki","makarony","obsluga","klimat"]},{"id":"rr4e1uyum66","a":"Mary H","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":86},{"id":"r7yd5akgvnl","a":"Maria Shulhach","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":87},{"id":"r1myx0axims5","a":"Łukasz","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":88},{"id":"ruidnj86z3e","a":"Piotr Ostróżka","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":89},{"id":"rxpxyc8jtom","a":"Kinga G","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":90},{"id":"r2dq8mapo1ce","a":"Miriam Yates","s":4,"t":"Olga była świetna i bardzo dobrze się nami zaopiekowała.\nNajlepsze Negroni, jakie kiedykolwiek jedliśmy.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":91,"tx":1,"pl":["obsluga","napoje"],"st":["Olga"]},{"id":"r1f8yncyuezq","a":"Michalina Daniluk","s":5,"t":"Genialna podróż kulinarna, której przewodnikiem był wybitny kelner Pan Marcin","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":92,"tx":1,"pl":["obsluga","jedzenie"],"st":["Marcin"]},{"id":"rai4n1x9xu8","a":"Maik Kasiewicz","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":93},{"id":"r1qt3yd1jhh1","a":"Z K","s":5,"t":"Obsługa cudowna! Miejsce z klimatem. Jedzenie w porządku, winko też. Tiramisu gęste i idealne. Na pewno wrócimy.","est":"2026-10-30","q":0,"o":1,"p":1,"seen":"2026-12-14","k":94,"tx":1,"pl":["obsluga","klimat","desery"]},{"id":"r1y605ysiswo","a":"Tomek Zawadzki","s":3,"t":"Odwiedziliśmy wczoraj, samo miejsce śliczne, Pan z obsługi robi robotę i tyle z zachwytu. Jedzenie mega przeciętne, porcję mikro. Próbowałam kilku potraw i każda z nich byla przeciętna. Przykro to pisac ale wygląd miejsca to nie wszystko. Jedzenie 3, obsługa 5, klimat 4. Oceniam jedzenie wiec naprawdę byłem rozczarowany. Instagram robi Wam robotę, smak juz nie.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":95,"tx":1,"pl":["obsluga","klimat"],"pr":["jakosc","cena"]},{"id":"r2fwunw67qbm","a":"luka giorgadze","s":5,"t":"Najlepszy Włoch!!!\n\nJarek, dzięki bracie, świetny gospodarz!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":96,"tx":1,"pl":["jedzenie","obsluga"],"st":["Jarek"]},{"id":"r35pwgd24rg","a":"Anastasia K","s":5,"t":"Przepyszne Dania, miła atmosfera i profesjonalna obsługa (p. Jacek nas obsługiwał)","est":"2026-10-30","q":0,"o":1,"p":3,"seen":"2026-12-14","k":97,"tx":1,"pl":["jedzenie","klimat","obsluga"],"st":["Jacek"]},{"id":"r1zbp4qc23th","a":"Maciej Słęcki","s":5,"t":"Wyjątkowe miejsce, wyjątkowa jakość, wyjątkowa obsługa. Włoski styl nie tylko „na sali” i talerzu, ale także mentalnie. W najlepszym wydaniu rzecz jasna.\n\nZawsze testujemy ze wspólniczką włoskie restauracje na podstawie dwóch dań: carbonara i vitello tonato. No i nie zawiedliśmy się.\n\nPani Olga i Pan Jarek - idealnie wpasowują się w to miejsce. Gdyby nie to, że pięknie zjadłem - wracałbym już dziś. Maciek","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":98,"tx":1,"pl":["jedzenie","makarony","przystawki","obsluga","klimat"],"st":["Olga","Jarek"]},{"id":"rxme2u3peex","a":"Mikkel Tymm-Andersen","s":5,"t":"Jedzenie było warte swojej ceny, ale wyjątkowe doświadczenie zapewniła doskonała obsługa Patryka, naszego kelnera. Z pełnym zaufaniem powierzyłbym mu przygotowanie całego menu i drinków na ten wieczór!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":99,"tx":1,"pl":["obsluga","cena","napoje"],"st":["Patryk"]},{"id":"rxxgggusq64","a":"Weronika Rucińska","s":5,"t":"Pan Marcin jest bardzo sympatyczny oraz profesjonalny! Carbonara, tiramisu są przepyszne. Polecam serdecznie","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":100,"tx":1,"pl":["obsluga","makarony","desery"],"st":["Marcin"]},{"id":"r15dlhnd1tq6","a":"Patrycja Dajer","s":5,"t":"To była nasza kolejna wizyta w restauracji Allora i po raz kolejny wyszliśmy stąd zachwyceni! To miejsce niesamowicie trzyma stały, niezwykle wysoki poziom, a atmosfera sprawia, że chce się tu nieustannie wracać. Do tego dochodzi wyjątkowo miła i profesjonalna obsługa, która dba o każdy detal i sprawia, że człowiek czuje się naprawdę zaopiekowany. Tatar to po prostu prawdziwy majstersztyk! Doskonale doprawiony, ze świetnej jakości składników, bezapelacyjnie pozycja obowiązkowa do spróbowania. Gorąco polecam każdemu, kto szuka pysznego jedzenia i świetnego klimatu w Warszawie. Na pewno wrócimy tu jeszcze nie raz!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":101,"tx":1,"pl":["klimat","obsluga","przystawki"]},{"id":"r1jh1c4cdhhj","a":"Sylwia","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":102},{"id":"r9rlodvb5ba","a":"Milena Brzuska","s":5,"t":"Cudowna atmosfera, genialne jedzenie i domowa gościnność! Szukałam przytulnego miejsca na dobry posiłek i trafiłam w dziesiątkę. Wnętrze jest niesamowicie klimatyczne, a serwowane tu jedzenie – po prostu pyszne. Ogromne brawa należą się również za poziom obsługi. Pani Olga to skarb tej knajpy – zaopiekowała się mną z taką troską i klasą, jaką spotyka się tylko u najlepszych gospodarzy. Czułam się w 100% zaopiekowana. Na pewno wrócę!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":103,"tx":1,"pl":["klimat","jedzenie","obsluga"],"st":["Olga"]},{"id":"rcza5dcm3gl","a":"Mehmet Gul","s":5,"t":"Niesamowite przeżycie jak na moją pierwszą wizytę w Warszawie. Obsługa była fantastyczna, a jedzenie PRZEPYSZNE. Wybierz carbonarę.","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":104,"tx":1,"pl":["obsluga","jedzenie","makarony"]},{"id":"rbbxalrb383","a":"Crodo","s":5,"t":"pyszne jedzenie i świetna obsługa!!!","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":105,"tx":1,"pl":["jedzenie","obsluga"]},{"id":"r1l9bjniiifx","a":"Katarzyna Zych-Głuszyńska","s":5,"t":"Dziś obsługiwał nas Marcin, doceniamy spokój i klasę. Za każdym razem pyyyyysznie","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":106,"tx":1,"pl":["obsluga","jedzenie"],"st":["Marcin"]},{"id":"r1mddayixc0","a":"Natalia Domaradzka","s":5,"t":"Pyszne jedzenie i wspaniała obsługa ❤️","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":107,"tx":1,"pl":["jedzenie","obsluga"]},{"id":"r7b8v0na9yr","a":"Ieva Šerkšnaitė","s":5,"t":"Bardzo miła atmosfera, miła obsługa i pyszne jedzenie. Najlepsza kolacja w mieście jak dotąd.","est":"2026-10-30","q":0,"o":1,"p":3,"seen":"2026-12-14","k":108,"tx":1,"pl":["klimat","obsluga","jedzenie"]},{"id":"r14gzi3pako7","a":"Máté Makk","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":109},{"id":"r12p5uw7clx5","a":"Aleksandra Dubas","s":5,"est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":110},{"id":"r7nc53obdof","a":"W Janik","s":5,"t":"Agata 🙌","est":"2026-10-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":111,"tx":1,"pl":["obsluga"],"st":["Agata"]},{"id":"r169u5oe8mzi","a":"Vlad Kravets","s":5,"t":"Piękny lokal. Wnętrze przemyślane w najdrobniejszych szczegółach. Obsługa na wysokim poziomie. Jedzenie jest wysokiej jakości i smaczne, ale mogłoby być jeszcze ciekawsze. Zdecydowanie polecam.","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":112,"tx":1,"pl":["klimat","obsluga","jedzenie"]},{"id":"ryvkwt63h00","a":"Rozalia Ekiert","s":5,"est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":113},{"id":"r2agkpr6xh1y","a":"Aleksandra Ruszkowska","s":5,"t":"Profesjonalizm Pani Olgi umilił nam wieczór :)\nBaaaaardzo polecamy!","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":114,"tx":1,"pl":["obsluga"],"st":["Olga"]},{"id":"r1zmf0xspn3f","a":"Adrian","s":3,"t":"W porównaniu do innych restauracji jest tu drogo, porcje są przeciętne, tak jak i samo jedzenie. Serwis 12.5%…","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":115,"tx":1,"pr":["cena","jakosc","serwis"]},{"id":"rdmj08845xz","a":"Magdalena Olech","s":5,"est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":116},{"id":"r1nr1de2px95","a":"Izabela Iskierka","s":5,"t":"Jedno z ulubionych miejsc ♥️ Agata i Olga top top top 🙌","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":117,"tx":1,"pl":["obsluga"],"st":["Agata","Olga"]},{"id":"rlzy16gfm3m","a":"Karolina Gadzimska","s":5,"t":"Jedna z najlepszych włoskich restauracji w jakiej byłam, a do tego niesamowita obsługa. Pomocna, kompetentna, absolutnie rozumiejąca potrzeby klienta. Pyszne jedzenie, ciepły klimat, super design. Polecam!!!","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":118,"tx":1,"pl":["jedzenie","obsluga","klimat"]},{"id":"rl1bil7kbwm","a":"Halina Monster","s":3,"t":"Byłam dwa razy, po otwarciu i ok rok później. Spodziewane rozczarowanie. Modnie wykończony lokal ale nudny, powielone schematy wyprane z\nautentyzmu. Nie miało by to znaczenia gdyby jedzenie grało pierwsze skrzypce. Ale nie gra. Jedzenie poprawne choć za pierwszym razem wyraźnie przesolone. Kolejna wizyta przekonała mnie, że trzeciego razu nie będzie. Przeciętnie. Będąc za pierwszym razem siedząc przy parapecie były na nim kołtuny kurzu 🙄","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":119,"tx":1,"pr":["jakosc","lokal"]},{"id":"r1afj64pu2tm","a":"Julia Szuper","s":3,"t":"Po wizycie w restauracji mam mieszane uczucia. Wystrój jest bardzo klimatyczny, a jedzenie naprawdę smaczne, jednak porcje są zdecydowanie zbyt małe w stosunku do cen. Wyszłam z restauracji z poczuciem, że nadal jestem głodna. Kelnerka, która nas obsługiwała, sprawiała wrażenie bardzo rozkojarzonej, a jej sposób komunikacji był nieprzyjemny, jakby była na nas o coś zła.\nKierując się wcześniejszymi opiniami, zamówiłam tiramisu z myślą o podzieleniu się nim na dwie osoby. Porcja okazała się jednak tak mała, że ledwo wystarczyłaby dla jednej osoby. Sam deser również był przeciętny.\nRestauracja ma potencjał ze względu na klimat i dobre jedzenie, ale przy tych cenach oczekiwałabym większych porcji i zdecydowanie lepszej obsługi.","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":120,"tx":1,"pl":["klimat","jedzenie"],"pr":["cena","obsluga","jakosc"]},{"id":"r2ghtjohumdi","a":"Adriana","s":5,"t":"Piękny wystrój i fenomenalną kuchnia włoska. Mega sympatyczna obsługa, która dba o to czy czegoś więcej nie potrzeba. Jadłam już lasagne, tiramisu, lody i wypiłam parę drinków. Wszystko pyszne, polecam.","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":121,"tx":1,"pl":["klimat","jedzenie","obsluga","makarony","desery","napoje"]},{"id":"rbfdfr6tnnv","a":"Sylwia Sobczak","s":5,"t":"Polecam tę restaurację z pełną odpowiedzialnością. Jedzenie pyszne. Wzięliśmy różne przystawki i dania główne i wszystko było dopracowane i naprawdę super. Jednak na szczególne uznanie zasługuje obsługa. Pan Patryk sprawił, że wieczór był niezapomniany. Pomógł dobrać nam dania i czuliśmy się mega zaopiekowani. Dziękuję:)","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":122,"tx":1,"pl":["jedzenie","przystawki","obsluga"],"st":["Patryk"]},{"id":"rpkjthofoy2","a":"Adam Jagiełło","s":5,"est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":123},{"id":"rg170tln4f0","a":"Antoni Przybylski","s":5,"t":"Pyszne jedzenie oraz super obsługa (Pani Olga przesympatyczna)","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":124,"tx":1,"pl":["jedzenie","obsluga"],"st":["Olga"]},{"id":"rcbqxgun8da","a":"Lisa Paschinger","s":5,"t":"Wczoraj spędziliśmy idealny wieczór i chcielibyśmy szczególnie pochwalić obsługę Patrika, który jest niezwykle uprzejmym kelnerem, jakiego rzadko można doświadczyć. Jego obsługa nie pozostawia nic do życzenia, a on sam poleca najlepsze dania – koniecznie posłuchajcie jego rad.\n\nJedzenie jest bardzo dobre, a Olga poleciła nam również świetne wina i bardzo nam pomogła w wyborze. Jeśli kiedykolwiek będziemy ponownie w Warszawie, z pewnością odwiedzimy tę restaurację, choćby ze względu na życzliwość tamtejszych pracowników.","est":"2026-09-30","q":0,"o":1,"p":2,"seen":"2026-12-14","k":125,"tx":1,"pl":["obsluga","jedzenie","napoje"],"st":["Patryk","Olga"]},{"id":"rdbm4gxnoo9","a":"Franz Paschinger","s":5,"t":"Świetnie się bawiliśmy, Patrick i Olga udzielili nam świetnych porad, wykonali fantastyczną robotę, jesteśmy zachwyceni, chętnie tu wrócimy, zdecydowanie polecamy.","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":126,"tx":1,"pl":["obsluga"],"st":["Patryk","Olga"]},{"id":"r18aiiqkphl","a":"oviechkin17","s":5,"t":"Bardzo dobre jedzonko, miła obsługa i klimatyczne wnętrze. Polecam","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":127,"tx":1,"pl":["jedzenie","obsluga","klimat"]},{"id":"r1th4h7zoils","a":"Wojciech Karpowicz","s":5,"t":"Bardzo polecam !","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":128,"tx":1},{"id":"r5o8wuz3jgc","a":"Kazimierz Makselon","s":5,"t":"Jedzenie bardzo smaczne, ale trochę malo opcji bez mięsa. Estetycznie w środku","est":"2026-09-30","q":0,"o":1,"p":3,"seen":"2026-12-14","k":129,"tx":1,"pl":["jedzenie","klimat"],"pr":["oferta"]},{"id":"rr9fzdt4g44","a":"August Kindall","s":5,"t":"Patryck był bardzo miłym kelnerem.\nŚwietne jedzenie.","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":130,"tx":1,"pl":["obsluga","jedzenie"],"st":["Patryk"]},{"id":"r129p70291ae","a":"Gabriel","s":5,"est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":131},{"id":"rzm4qpp2fpw","a":"Jolka M-W","s":5,"t":"Prze, Prze, Przepyszne jedzonko. Poczynając od czekadełka (mmm jakie to było dobre!!..), przez wyśmienite dania główne (również bezmięsne), boskie desery np. tiramisu pistachio, a kończąc na cudownej nalewce z melona..\nNapewno wrócę i będę jadła :-D\nMiejsce godne nazwy włoskiej kuchni. Obsługa kulturalna, rzeczowa i miła, dbano o nasz komfort. Klimat miejsca bardzo na plus.\nPolecam serdecznie, naprawdę fantastyczne miejsce!!","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":132,"tx":1,"pl":["jedzenie","desery","napoje","obsluga","klimat"]},{"id":"rvplq6umc51","a":"Michał Tajchert","s":5,"t":"Pyszne jedzenie, dobra obsługa. Jedynie stolik na dziwnej wysokości (zbyt wysoko) względem siedziska","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":133,"tx":1,"pl":["jedzenie","obsluga"],"pr":["lokal"]},{"id":"rx7j0eovygd","a":"Natalia Bartoszewicz","s":5,"t":"Wyśmienite jedzenie, wyśmienita obsługa, a w szczególności Pan Marcin! Polecamy z całego serca, wrócimy nie raz 🫶🏽","est":"2026-09-30","q":0,"o":1,"p":4,"seen":"2026-12-14","k":134,"tx":1,"pl":["jedzenie","obsluga"],"st":["Marcin"]},{"id":"r169c2g733lp","a":"Sylwia Mulawa","s":5,"t":"przemiła obsługa, profesjonalna, jedzenie też pyszne, od makaronów czy sałatek po desery i aperol, ceny wysokie ale warte miłego wieczoru :)))","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":135,"tx":1,"pl":["obsluga","jedzenie","makarony","desery","napoje","cena"]},{"id":"r1cjrt6uo9pu","a":"Manuel Buri","s":5,"t":"Jedzenie i obsługa na najwyższym poziomie. Dziękujemy Agacie za gościnę 🧡","est":"2026-09-30","q":0,"o":1,"p":3,"seen":"2026-12-14","k":136,"tx":1,"pl":["jedzenie","obsluga"],"st":["Agata"]},{"id":"r105jucjbyp4","a":"Gaby Caycedo","s":5,"t":"Pyszne jedzenie i niesamowita obsługa Agaty!!","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":137,"tx":1,"pl":["jedzenie","obsluga"],"st":["Agata"]},{"id":"rsw1n9ppsks","a":"Joanna","s":5,"est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":138},{"id":"r19moutshb53","a":"Maja Śliwińska","s":5,"t":"Pyszne jedzenie i super obsługa, w szczególności Pan Patryk","est":"2026-09-30","q":0,"o":1,"p":1,"seen":"2026-12-14","k":139,"tx":1,"pl":["jedzenie","obsluga"],"st":["Patryk"]},{"id":"r2eyhc3chb94","a":"BB Buk","s":1,"est":"2026-09-30","q":0,"o":0,"p":0,"seen":"2026-12-14","k":140},{"id":"r16uugrrkjss","a":"Maciek Grabowski","s":5,"t":"Jedzenie na bardzo wysokim poziomie — świeże, smaczne i zdecydowanie wyróżniające się na tle wielu dobrych włoskich restauracji w Warszawie. Menu jest niewielkie, ale bardzo dobrze przemyślane i treściwe. Na szczególne wyróżnienie zasługują również przystawki.\n\nDużym atutem restauracji jest obsługa. Kelner Patryk potrafi pięknie opowiadać o jedzeniu, doskonale zna kartę i z dużą swobodą wypowiada się o każdym daniu. Taka obsługa zdecydowanie podnosi poziom całej wizyty. Z przyjemnością wrócę.","est":"2026-09-30","q":0,"o":1,"p":1,"seen":"2026-12-14","k":141,"tx":1,"pl":["jedzenie","przystawki","obsluga"],"st":["Patryk"]},{"id":"r1ig6ncs8nnk","a":"Iga Błońska","s":5,"t":"Pani Agata super miła :)","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":142,"tx":1,"pl":["obsluga"],"st":["Agata"]},{"id":"r3231vtigxv","a":"Marta Woronowska","s":5,"t":"Jedzenie i obsługa na poziomie\nMakaron z mulami bardzo pyszny)","est":"2026-09-30","q":0,"o":1,"p":3,"seen":"2026-12-14","k":143,"tx":1,"pl":["jedzenie","obsluga","makarony"]},{"id":"r1y66nct6lzn","a":"Eddie","s":5,"est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":144},{"id":"r1j983x97gtp","a":"Łukasz Lesiak","s":5,"t":"Super przystawki: tatar w niesamowitym innym wydaniu oraz Vitello tonate bardzo delikatne i smaczne. Lasagne bolognese ok ale szału nie ma może przez brak beszamelu, chociaż dla fanów dobrej jakości wołowiny z makaronem polecam. Podziękowania dla Pana Jacka za profesjonalny serwis. A… deser Tiramisu 10/10","est":"2026-09-30","q":0,"o":1,"p":3,"seen":"2026-12-14","k":145,"tx":1,"pl":["przystawki","desery","obsluga"],"pr":["jakosc"],"st":["Jacek"]},{"id":"rog0dr7h8j9","a":"Marta Majerek","s":5,"t":"Przepyszne kwiaty cukinii i tiramisu. Wszystko tak dopracowane. Super obsługa.","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":146,"tx":1,"pl":["przystawki","desery","obsluga"]},{"id":"r27qclmx6vhb","a":"Kasia Topolska","s":5,"t":"Pyszne jedzenie. Antipasti w postaci bruschetty i carbonara (80-letni przepis) pozostaną z nami na długo. Dziękujemy p. Marcinowi za przemiłą obsługę i sugestię deseru - niebiański sernik z sosem pistacjowym, który powalił nas na kolana (choć z natury nie jesteśmy wielkimi fanami serników!).","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":147,"tx":1,"pl":["przystawki","makarony","desery","obsluga"],"st":["Marcin"]},{"id":"r2gedtycmmh0","a":"Grzegorz Raczkowski","s":5,"est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":148},{"id":"r16bs6x0f2z5","a":"Karyna Masalava","s":5,"est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":149},{"id":"r1pxssl75vy5","a":"Olga Drzazgowska","s":5,"t":"Fantastyczne miejsce gdzie można na nowo zachwycić się jedzeniem!","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":150,"tx":1,"pl":["jedzenie"]},{"id":"rh3potmmaxv","a":"Chris Aimee","s":5,"t":"Na przystawkę zamówiliśmy sercówki, które były hitem. Przepyszne, a do tego mnóstwo focacci! Nasza kelnerka, Olga, była bardzo uważna i sprawiła, że ​​nasza wizyta była jeszcze lepsza.","est":"2026-09-30","q":0,"o":1,"p":2,"seen":"2026-12-14","k":151,"tx":1,"pl":["przystawki","obsluga"],"st":["Olga"]},{"id":"r7dx2o7r2bs","a":"M. K.S.","s":5,"t":"Pyszne jedzenie, wspaniały klimat i doskonała obsługa przez Pana Marcina:)","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":152,"tx":1,"pl":["jedzenie","klimat","obsluga"],"st":["Marcin"]},{"id":"r12qsgk3qsss","a":"Jagoda M.","s":5,"t":"pozdrawiamy Pana Marcina!:)","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":153,"tx":1,"pl":["obsluga"],"st":["Marcin"]},{"id":"r2cnbevvgipo","a":"Kesja Zdunek","s":5,"t":"Świetna knajpa! Bardzo dobre jedzonko! Idealne miejsce na randkę <3\nMiło było porozmawiać z panią Olgą i dowiedzieć się więcej o winach 🍷","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":154,"tx":1,"pl":["klimat","jedzenie","napoje","obsluga"],"st":["Olga"]},{"id":"r1tvac4t6xu","a":"Elwira Dudzic","s":5,"t":"Wszystko super! Super jedzenie! Super Klimat! I super Obsługa! Szczególne Pan Marcin 🌟","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":155,"tx":1,"pl":["jedzenie","klimat","obsluga"],"st":["Marcin"]},{"id":"rwj4lp38e0t","a":"Tomasz Białek","s":5,"t":"Jedzenie super, ale obsługa fenomenalna !! Polecam z całego serca :)!","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":156,"tx":1,"pl":["jedzenie","obsluga"]},{"id":"rayifjvr2dz","a":"Julia Nykiel","s":5,"t":"Przepyszne jedzenie, bardzo miła i szybka obsługa, napewno wrócimy ponownie","est":"2026-09-30","q":0,"o":1,"p":1,"seen":"2026-12-14","k":157,"tx":1,"pl":["jedzenie","obsluga"]},{"id":"r1clcrn7g82f","a":"Gizem Dogan","s":5,"est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":158},{"id":"rua0v8xudkj","a":"Aleksandra Rossowiecka","s":5,"t":"Super pyszne jedzenie i obsługa bardzo miła i profesjonalna","est":"2026-09-30","q":0,"o":1,"p":0,"seen":"2026-12-14","k":159,"tx":1,"pl":["jedzenie","obsluga"]},{"id":"r1agqh7nbxxp","a":"Kateryna Deniel","s":5,"rel":"17 godzin temu","est":"2026-12-16","q":1,"o":0,"p":0,"seen":"2026-12-17","k":0}],"run":"2026-12-26T06:31:29Z"};</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const pl=(x,d)=>Number(x).toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const tot=c=>c.reduce((x,y,i)=>x+y*(i+1),0);
+const avgOf=c=>sum(c)?tot(c)/sum(c):NaN;
+const TH=4.65,LOW=4.55;
+const BASE={d:'2026-12-14',c:[55,58,90,124,1396]};
+const AN={c:[3,2,7,6,142],l:'160 najnowszych (14.12.2026)'};
+const MS=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+const MF=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+const PL={jedzenie:'Jedzenie ogólnie',makarony:'Makarony',przystawki:'Przystawki (tatar, vitello, kalmary)',desery:'Desery (tiramisu, sernik)',napoje:'Wino i drinki',obsluga:'Obsługa i doradztwo',klimat:'Klimat i wnętrze',cena:'Warte swojej ceny'};
+const PR={jakosc:'Smak lub jakość dań',cena:'Ceny i wielkość porcji',serwis:'Opłata serwisowa',obsluga:'Zachowanie lub tempo obsługi',rezerwacja:'Rezerwacje i stoliki',lokal:'Tłok, hałas, wyposażenie',oferta:'Mało opcji w karcie'};
+const PLs={jedzenie:'jedzenie',makarony:'makarony',przystawki:'przystawki',desery:'desery',napoje:'wino, drinki',obsluga:'obsługa',klimat:'klimat',cena:'cena'};
+const PRs={jakosc:'jakość dań',cena:'cena, porcje',serwis:'serwis',obsluga:'obsługa',rezerwacja:'rezerwacja',lokal:'lokal',oferta:'karta'};
+const ymd=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const dd=s=>Math.round((Date.parse(today())-Date.parse(s))/864e5);
+const fmtD=s=>{const p=String(s).split('-');return p.length===3?(+p[2])+'.'+p[1]+'.'+p[0]:String(s)};
+const pf=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
+const ocen=n=>pf(n,'ocena','oceny','ocen');
+const opinii=n=>pf(n,'opinia','opinie','opinii');
+const stars=s=>'<span class="st" role="img" aria-label="'+s+' na 5">'+'★'.repeat(s)+'<i>'+'★'.repeat(5-s)+'</i></span>';
+const cut=(s,n)=>{s=String(s).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s};
+let snaps=[BASE],revs=[],meta=null,filt='all',lim=6,touched=false,per=90,note='';
+const latest=()=>snaps[snaps.length-1];
+const win=n=>{const c=[0,0,0,0,0];let k=0;revs.forEach(x=>{if(dd(x.est)<=n){c[x.s-1]++;k++}});return{n:k,c,a:avgOf(c)}};
+const need5=c=>Math.max(0,Math.ceil((TH*sum(c)-tot(c))/(5-TH)-1e-9));
+const room1=c=>Math.max(0,Math.floor((tot(c)-LOW*sum(c))/(LOW-1)+1e-9));
+const when=x=>{const d=dd(x.est);if(d<=13)return (x.q?'':'ok. ')+(d<=0?'dziś':d===1?'wczoraj':d+' dni temu');return (x.q?'':'ok. ')+fmtD(x.est)};
+const quote=x=>x?'<p class="qt">„'+esc(cut(x.t,130))+'” <span>'+when(x)+'</span></p>':'';
+const opn=new Set();
+const item=x=>'<li><div class="rh">'+stars(x.s)+'<span class="au">'+esc(x.a||'Gość')+'</span><span class="dt">'+when(x)+'</span>'+(x.o?'':'<span class="tag no">Bez odpowiedzi</span>')+'</div><p>'+(x.t?esc(x.t.trim()):'<em>Treść tylko w Mapach Google</em>')+'</p></li>';
+const qbox=(id,o)=>{
+ const r=o.r||[],q=o.q,k=r.length;
+ if(!q)return '';
+ if(k<=1&&String(q.t).replace(/\s+/g,' ').trim().length<=130)return quote(q);
+ return '<details class="qd" data-id="'+esc(id)+'"'+(opn.has(id)?' open':'')+'><summary><span class="qt">„'+esc(cut(q.t,130))+'” <span>'+when(q)+'</span></span><span class="mo"><span class="mc">'+(k>1?'Pokaż wszystkie ('+k+')':'Pokaż całość')+'</span><span class="mx">Zwiń</span></span></summary><ul class="ql">'+r.map(item).join('')+'</ul></details>';
+};
+
+function top(){
+ const L=latest(),N=sum(L.c),A=avgOf(L.c),w30=win(30),un=revs.filter(x=>!x.o).length,P=snaps.length>1?snaps[snaps.length-2]:null;
+ const dn=P?N-sum(P.c):0,w90=win(90);
+ const k=[
+  ['Dokładna średnia',pl(A,3),'Google pokazuje '+pl(Math.round(A*10)/10,1)],
+  ['Ocen łącznie',String(N),P?((dn>=0?'+':'')+dn+' od '+fmtD(P.d)):'stan z '+fmtD(L.d)],
+  ['Średnia z 30 dni',w30.n?pl(w30.a,2):'-',w30.n?w30.n+' '+ocen(w30.n)+' w 30 dni':'czeka na dane'],
+  ['Bez odpowiedzi',revs.length?String(un):'-',revs.length?(un?pf(un,'opinia czeka','opinie czekają','opinii czeka')+' na odpowiedź':'wszystko obsłużone'):'czeka na dane']
+ ];
+ $('#kpis').innerHTML=k.map(x=>'<div class="kpi"><div class="kl">'+x[0]+'</div><div class="kv">'+x[1]+'</div><div class="ks">'+x[2]+'</div></div>').join('');
+ const n5=need5(L.c),r1=room1(L.c),R=w90.n>=20?{a:w90.a,l:'ostatnie 90 dni'}:{a:avgOf(AN.c),l:'160 najnowszych ocen'};
+ $('#find').innerHTML=A>=TH?'Wizytówka pokazuje 4,7. Ważne, żeby średnia nowych ocen nie spadła poniżej 4,65.':
+  (A<LOW?'Wizytówka spadła do 4,5. ':'')+(R.a>A?'Nowe oceny podnoszą średnią: ':'Nowe oceny nie podnoszą średniej: ')+R.l+' to '+pl(R.a,2)+' wobec '+pl(A,2)+' z całej historii. Do progu 4,65 (Google pokaże 4,7) brakuje <span style="white-space:nowrap">'+n5+' ocen 5★</span>'+(A>=LOW?', a zapas nad 4,55 to <span style="white-space:nowrap">'+r1+' '+pf(r1,'jedynka','jedynki','jedynek')+'</span>.':'.');
+}
+
+function wins(){
+ if(!revs.length){$('#wins').innerHTML='<p class="sub">Liczby z ostatnich dni pojawią się po pierwszym odświeżeniu danych.</p>';return}
+ $('#wins').innerHTML=[[7,'Ostatnie 7 dni'],[30,'Ostatnie 30 dni'],[90,'Ostatnie 90 dni']].map(([n,l])=>{const w=win(n),mx=Math.max(1,...w.c);
+  return '<div class="win"><div class="wl">'+l+'</div><div class="wn">'+w.n+'</div><div class="wa">'+ocen(w.n)+(w.n?', średnia <b>'+pl(w.a,2)+'</b>':'')+'</div><div class="mini">'+[5,4,3,2,1].map(s=>'<div class="mr"><span>'+s+'★</span><span class="tr"><i style="width:'+(w.c[s-1]/mx*100)+'%"></i></span><span>'+w.c[s-1]+'</span></div>').join('')+'</div></div>'}).join('');
+}
+
+function tags(x){
+ const a=(x.pl||[]).map(k=>PLs[k]||k),b=(x.pr||[]).map(k=>PRs[k]||k),c=x.st||[];
+ if(!a.length&&!b.length&&!c.length&&!(x.sn||[]).length)return '';
+ return '<p class="tg">'+(a.length?'<b>Chwali:</b> '+esc(a.join(', '))+' ':'')+(c.length?'<b>Obsługa:</b> '+esc(c.join(', '))+' ':'')+(b.length?'<b>Uwagi:</b> '+esc(b.join(', ')):'')+((x.sn||[]).length?' <b>Skarga na:</b> '+esc(x.sn.join(', ')):'')+'</p>';
+}
+function feed(){
+ const L=revs.filter(x=>filt==='all'||(filt==='un'&&!x.o)||(filt==='low'&&x.s<=3));
+ $('#feed').innerHTML=L.length?L.slice(0,lim).map(x=>'<li class="rv"><div class="rh">'+stars(x.s)+'<span class="au">'+esc(x.a||'Gość')+'</span><span class="dt">'+when(x)+'</span>'+(x.p?'<span class="ph">'+x.p+' zdj.</span>':'')+'<span class="tag'+(x.o?'':' no')+'">'+(x.o?'Odpowiedziano':'Bez odpowiedzi')+'</span></div><p class="tx">'+(x.t?esc(x.t):(x.tx?'<em>Treść w Mapach Google</em>':'<em>Sama ocena, bez komentarza</em>'))+'</p>'+(x.t.length>200?'<button class="lnk" type="button" aria-expanded="false">Rozwiń</button>':'')+tags(x)+'</li>').join(''):'<li class="rv sub">'+(revs.length?'Brak opinii w tym filtrze.':'Lista opinii pojawi się po pierwszym odświeżeniu danych.')+'</li>';
+ $('#more').hidden=L.length<=lim;
+ $('#more').textContent='Pokaż więcej ('+(L.length-lim)+')';
+}
+
+function defaults(){const w=win(90);return w.n>=20?[Math.min(200,Math.max(10,Math.round(w.n/3/5)*5)),Math.min(5,Math.round(w.a*100)/100)]:[55,4.76]}
+function presets(){
+ const [v0,m0]=defaults();
+ if(!touched){$('#v').value=v0;$('#m').value=m0}
+ const m1=Math.min(5,Math.round((m0+0.1)*100)/100),v1=Math.min(200,v0*2);
+ const P=[['Obecne tempo',v0,m0],['2× więcej ocen',v1,m0],['Mniej słabych ocen',v0,m1],['Jedno i drugie',v1,m1]];
+ const v=+$('#v').value,m=+$('#m').value;
+ $('#pre').innerHTML=P.map(p=>'<button class="chip" data-v="'+p[1]+'" data-m="'+p[2]+'" aria-pressed="'+(v===p[1]&&Math.abs(m-p[2])<0.001)+'">'+p[0]+'</button>').join('');
+}
+
+function draw(){
+ const L=latest(),N=sum(L.c),S=tot(L.c),A=S/N,v=+$('#v').value,m=+$('#m').value;
+ $('#vo').textContent=v;$('#mo').textContent=pl(m,2);
+ const k=A>=TH?0:(m>TH?(TH*N-S)/(v*(m-TH)):Infinity);
+ const d0=new Date(L.d+'T12:00:00'),at=t=>new Date(d0.getTime()+t*30.44*864e5);
+ if(A>=TH){$('#eta').textContent='już jest';$('#etaSub').textContent='Średnia '+pl(A,3)+' daje na wizytówce 4,7.'}
+ else if(!isFinite(k)){$('#eta').textContent='nie przy tej średniej';$('#etaSub').textContent='Średnia nowych ocen musi przekraczać 4,65, żeby całość doszła do progu.'+(m<A?' Przy tej średniej wynik będzie spadał w stronę 4,55.':'')}
+ else{const e=at(k);$('#eta').textContent=MF[e.getMonth()]+' '+e.getFullYear();$('#etaSub').textContent='Za ok. '+pl(k,1)+' mies., po ok. '+Math.ceil(k*v)+' nowych ocenach. Liczone od pomiaru z '+fmtD(L.d)+', dokładna średnia teraz '+pl(A,3)+'.'}
+ const s=$('#chart'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const span=isFinite(k)&&k>0?Math.min(48,Math.max(12,Math.ceil(k*1.35)+1)):18;
+ const f=t=>(S+m*v*t)/(N+v*t);
+ let lo=Math.min(A,f(span),LOW),hi=Math.max(A,f(span),TH);
+ const st=hi-lo>0.16?0.05:0.02;lo=Math.floor((lo-0.005)/st)*st;hi=Math.ceil((hi+0.012)/st)*st;
+ const ml=6,mr=W<520?46:58,mt=14,mb=30,X=t=>ml+(W-ml-mr)*t/span,Y=y=>mt+(H-mt-mb)*(hi-y)/(hi-lo);
+ let g='';
+ for(let y=lo;y<=hi+1e-9;y+=st)g+='<line class="gl" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(y)+'" y2="'+Y(y)+'"/><text x="'+(W-mr+8)+'" y="'+(Y(y)+4)+'">'+pl(y,2)+'</text>';
+ const ms=W<520?6:3;
+ for(let t=0;t<=span;t+=ms){const e=at(t);g+='<text x="'+X(t)+'" y="'+(H-8)+'" text-anchor="'+(t===0?'start':(t+ms>span?'end':'middle'))+'">'+(t===0?'teraz':MS[e.getMonth()]+' '+String(e.getFullYear()).slice(2))+'</text>'}
+ const pts=[];for(let i=0;i<=120;i++){const t=span*i/120;pts.push(X(t).toFixed(1)+' '+Y(f(t)).toFixed(1))}
+ const ln='M'+pts.join(' L');
+ g+='<path class="ar" d="'+ln+' L'+X(span)+' '+Y(lo)+' L'+X(0)+' '+Y(lo)+' Z"/>';
+ g+='<line class="th" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(TH)+'" y2="'+Y(TH)+'"/>';
+ g+='<text class="thl" x="'+(ml+4)+'" y="'+(Y(TH)-9)+'">4,65: Google pokaże 4,7</text>';
+ g+='<line class="lo" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(LOW)+'" y2="'+Y(LOW)+'"/>';
+ g+='<text class="lol" x="'+(ml+4)+'" y="'+(Y(LOW)+18)+'">4,55: poniżej spadek do 4,5</text>';
+ g+='<path class="ln" d="'+ln+'"/><circle class="p0" cx="'+X(0)+'" cy="'+Y(A)+'" r="5"/>';
+ if(isFinite(k)&&k>0&&k<=span)g+='<line class="vl" x1="'+X(k)+'" x2="'+X(k)+'" y1="'+Y(TH)+'" y2="'+(H-mb)+'"/><circle class="p1" cx="'+X(k)+'" cy="'+Y(TH)+'" r="7"/>';
+ s.innerHTML=g;
+}
+
+function agg(key){
+ const m={};let base=0;
+ revs.forEach(x=>{if(dd(x.est)>per)return;if(x.t||x.tx)base++;
+  (x[key]||[]).forEach(k=>{const o=m[k]||(m[k]={n:0,s:0,last:x,q:null,r:[]});o.n++;o.s+=x.s;if(!o.q&&x.t)o.q=x;if(x.t||x.tx)o.r.push(x)})});
+ return{L:Object.entries(m).sort((a,b)=>b[1].n-a[1].n),base};
+}
+function topics(){
+ $('#perL').textContent='ostatnich '+per+' dni';
+ const P=agg('pl'),Q=agg('pr'),b=P.base;
+ if(!revs.length){$('#plSub').textContent='Dane pojawią się po pierwszym odświeżeniu.';$('#prSub').textContent='';$('#plList').innerHTML=$('#prList').innerHTML='';$('#prNote').textContent='';return}
+ const mx=P.L.length?P.L[0][1].n:1;
+ $('#plSub').textContent=b+' '+opinii(b)+' z treścią w tym okresie.'+(P.L.length?' Najczęściej: '+(PLs[P.L[0][0]]||P.L[0][0])+', w '+pl(P.L[0][1].n/b*100,0)+'% z nich.':'');
+ $('#plList').innerHTML=P.L.map(([k,o])=>'<div class="tp"><div class="tph"><span>'+esc(PL[k]||k)+'</span><b>'+o.n+' <small>'+pl(o.n/b*100,0)+'%</small></b></div><span class="tr"><i style="width:'+(o.n/mx*100)+'%"></i></span>'+qbox('pl:'+k,o)+'</div>').join('')||'<p class="sub">Brak pochwał w tym okresie.</p>';
+ const w=revs.filter(x=>dd(x.est)<=per),withPr=w.filter(x=>(x.pr||[]).length).length,low=w.filter(x=>x.s<=3),lowNo=low.filter(x=>!x.t&&!x.tx).length,mq=Q.L.length?Q.L[0][1].n:1;
+ $('#prSub').textContent=withPr+' '+opinii(withPr)+' z uwagami na '+b+' z treścią ('+pl(b?withPr/b*100:0,0)+'%). Uwagi pojawiają się też w ocenach 4★ i 5★.';
+ $('#prList').innerHTML=Q.L.map(([k,o])=>'<div class="tp bad"><div class="tph"><span>'+esc(PR[k]||k)+'</span><b>'+o.n+' <small>śr. '+pl(o.s/o.n,1)+'★</small></b></div><span class="tr"><i style="width:'+(o.n/mq*100)+'%"></i></span>'+qbox('pr:'+k,o)+'</div>').join('')||'<p class="sub">Brak uwag w tym okresie.</p>';
+ $('#prNote').textContent='Oceny 1-3★ w tym okresie: '+low.length+', w tym bez komentarza: '+lowNo+'. „śr.” to średnia ocena opinii z danym tematem.';
+}
+function crew(){
+ const S=agg('st'),b=S.base;
+ if(!S.L.length){$('#stSub').textContent=revs.length?'Brak wzmianek o obsłudze w tym okresie.':'Dane pojawią się po pierwszym odświeżeniu.';$('#crew').innerHTML='';return}
+ const t=S.L[0];
+ $('#stSub').textContent=t[0]+' pojawia się w '+t[1].n+' '+pf(t[1].n,'opinii','opiniach','opiniach')+' z ostatnich '+per+' dni, czyli w '+pl(b?t[1].n/b*100:0,0)+'% opinii z treścią.';
+ $('#crew').innerHTML=S.L.map(([k,o])=>'<div class="cw"><div class="cwn">'+esc(k)+'</div><div class="cwc">'+o.n+' <small>'+pf(o.n,'pochwała','pochwały','pochwał')+'</small></div><div class="cwm">Ostatnio: '+when(o.last)+'. Średnia ocena tych opinii: '+pl(o.s/o.n,2)+'★</div>'+qbox('st:'+k,o)+'</div>').join('');
+}
+
+function crewBad(){
+ if(!revs.length){$('#snSub').textContent='Dane pojawią się po pierwszym odświeżeniu.';$('#crewBad').innerHTML='';return}
+ const S=agg('sn'),b=S.base,anon=revs.filter(x=>dd(x.est)<=per&&(x.pr||[]).includes('obsluga')&&!(x.sn||[]).length),n=sum(S.L.map(x=>x[1].n));
+ $('#snSub').textContent=(S.L.length?'Skargi na osoby z imienia w ostatnich '+per+' dniach: '+n+' na '+b+' '+opinii(b)+' z treścią.':'W ostatnich '+per+' dniach nikt nie poskarżył się na osobę z imienia.')+' Skargi na obsługę bez imienia: '+anon.length+'.';
+ const A={n:anon.length,s:sum(anon.map(x=>x.s)),last:anon[0],q:anon.find(x=>x.t)||null,r:anon.filter(x=>x.t||x.tx)};
+ const L=S.L.concat(anon.length?[['Bez imienia',A]]:[]);
+ $('#crewBad').innerHTML=L.map(([k,o])=>'<div class="cw bad"><div class="cwn">'+esc(k)+'</div><div class="cwc">'+o.n+' <small>'+pf(o.n,'skarga','skargi','skarg')+'</small></div><div class="cwm">Ostatnio: '+when(o.last)+'. Średnia ocena tych opinii: '+pl(o.s/o.n,2)+'★</div>'+qbox('sn:'+k,o)+'</div>').join('');
+}
+function dist(){
+ const L=latest(),N=sum(L.c),A=avgOf(L.c),w=win(90),R=w.n>=20?{c:w.c,l:'ostatnie 90 dni ('+w.n+' '+ocen(w.n)+')'}:AN,RN=sum(R.c);
+ $('#legR').textContent=R.l;
+ $('#distH').textContent=R.c[0]/RN<L.c[0]/N?'Wśród nowych ocen jest mniej jedynek':'Jedynek wśród nowych ocen nie ubywa';
+ $('#dist').innerHTML=[5,4,3,2,1].map(s=>{const a=L.c[s-1]/N,b=R.c[s-1]/RN,eq=s<A?(A-s)/(5-A):0;
+  return '<div class="dr"><span class="dl">'+s+'★</span><div class="bars"><i class="b1" style="width:'+(a*100)+'%"></i><i class="b2" style="width:'+(b*100)+'%"></i></div><div class="dv"><b>'+pl(a*100,1)+'%</b> <small>('+L.c[s-1]+')</small><span>'+pl(b*100,1)+'%</span></div><div class="eq">'+(eq?'= '+pl(eq,1)+' piątki':'')+'</div></div>'}).join('');
+}
+
+function table(){
+ const rows=[];
+ for(let i=snaps.length-1;i>=0&&rows.length<21;i--){
+  const s=snaps[i],p=snaps[i-1];let nw='-',na='-';
+  if(p){const dc=s.c.map((x,j)=>x-p.c[j]),dn=sum(dc);nw=(dn>0?'+':'')+dn;na=dn>0&&dc.every(x=>x>=0)?pl(avgOf(dc),2):(dc.some(x=>x<0)?'korekta Google':'-')}
+  rows.push('<tr><td>'+esc(fmtD(s.d))+'</td><td>'+sum(s.c)+'</td><td>'+pl(avgOf(s.c),3)+'</td><td>'+nw+'</td><td>'+na+'</td></tr>');
+ }
+ $('#tb').innerHTML=rows.join('');
+}
+
+function foot(){
+ const t=meta&&meta.run?new Date(meta.run):null;
+ let s='Dane: Mapy Google, wizytówka Allora Ristorante. Stan na '+(t&&!isNaN(t)?t.toLocaleDateString('pl-PL',{day:'numeric',month:'numeric',year:'numeric'}):'14.12.2026')+' (kopia statyczna, nie odświeża się sama). Tematy opinii i imiona są przypisywane automatycznie, więc mogą zawierać pojedyncze pomyłki.';
+ $('#foot').innerHTML=s;
+}
+
+function all(){top();wins();feed();presets();draw();topics();crew();crewBad();dist();table();foot()}
+
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;lim=6;$('#flt').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));feed()});
+$('#okres').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;per=+b.dataset.p;$('#okres').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));topics();crew();crewBad()});
+$('#more').addEventListener('click',()=>{lim+=10;feed()});
+$('#feed').addEventListener('click',e=>{const b=e.target.closest('.lnk');if(!b)return;const li=b.closest('.rv'),o=li.classList.toggle('op');b.textContent=o?'Zwiń':'Rozwiń';b.setAttribute('aria-expanded',o)});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('qd'))d.open?opn.add(d.dataset.id):opn.delete(d.dataset.id)},true);
+['v','m'].forEach(id=>$('#'+id).addEventListener('input',()=>{touched=true;presets();draw()}));
+$('#pre').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;touched=true;$('#v').value=b.dataset.v;$('#m').value=b.dataset.m;presets();draw()});
+
+all();
+const ro=new ResizeObserver(()=>draw());ro.observe($('#chart'));
+
+(()=>{
+ const D=window.__DANE;
+ const arr=v=>Array.isArray(v)?v.map(String).slice(0,12):[];
+ const a=D.pomiary.filter(x=>Array.isArray(x.c)&&x.c.length===5&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.d))).map(x=>({d:String(x.d),c:x.c.map(v=>Math.max(0,+v||0))})).filter(x=>sum(x.c)>0);
+ if(a.length)snaps=a;
+ revs=D.opinie.filter(x=>x&&+x.s>=1&&+x.s<=5&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.est))).map(x=>({a:String(x.a||''),s:Math.round(+x.s),t:String(x.t||''),tx:!!x.tx,est:String(x.est),seen:String(x.seen||''),k:+x.k||0,q:!!x.q,o:!!x.o,p:+x.p||0,pl:arr(x.pl),pr:arr(x.pr),st:arr(x.st),sn:arr(x.sn)}));
+ revs.sort((x,y)=>y.est.localeCompare(x.est)||y.seen.localeCompare(x.seen)||x.k-y.k);
+ meta={run:D.run,ok:true};
+ all();
+})();
+}
+</script>
+</body>
+</html>
